@@ -22,6 +22,10 @@ class WPMastertoolkit_Logs {
      */
     public function class_init() {
         $this->header_title = esc_html__( 'Logs', 'wpmastertoolkit' );
+		wpmastertoolkit_register_private_folder( 'logs' );
+		if ( is_dir( WP_CONTENT_DIR . '/wpmastertoolkit/logs' ) ) {
+			self::get_log_directory();
+		}
     }
 
 	/**
@@ -111,7 +115,11 @@ class WPMastertoolkit_Logs {
 			wp_send_json_error( array( 'message' => esc_html__( 'You do not have permission to perform this action.', 'wpmastertoolkit' ) ) );
 		}
 
-		$log_dir = wpmastertoolkit_folders() . '/logs';
+		$log_dir = self::get_log_directory( false );
+		if ( false === $log_dir ) {
+			wp_send_json_error( array( 'message' => __( 'Unable to prepare the log directory.', 'wpmastertoolkit' ) ) );
+		}
+
 		if ( ! file_exists( $log_dir ) ) {
 			wp_send_json_success( array( 'files' => array() ) );
 		}
@@ -169,7 +177,11 @@ class WPMastertoolkit_Logs {
 			return false;
 		}
 
-		$log_dir   = wpmastertoolkit_folders() . '/logs';
+		$log_dir = self::get_log_directory( false );
+		if ( false === $log_dir ) {
+			return false;
+		}
+
 		$file_path = realpath( $log_dir . '/' . $file_name );
 		$log_dir   = realpath( $log_dir );
 
@@ -273,7 +285,10 @@ class WPMastertoolkit_Logs {
 		$days = (int) sanitize_text_field( wp_unslash( $_POST['days'] ?? '30' ) );
 		
 		$deleted_count = 0;
-		$log_dir       = wpmastertoolkit_folders() . '/logs';
+		$log_dir       = self::get_log_directory( false );
+		if ( false === $log_dir ) {
+			wp_send_json_error( array( 'message' => __( 'Unable to prepare the log directory.', 'wpmastertoolkit' ) ) );
+		}
 
 		if ( file_exists( $log_dir ) ) {
 			$files      = glob( $log_dir . '/*.log' );
@@ -426,15 +441,79 @@ class WPMastertoolkit_Logs {
 	 * @since    2.0.0
 	 */
 	public static function add_log( $message ) {
-		$this_class = new self();
-		add_filter( 'wpmastertoolkit/folders', array( $this_class, 'create_folders' ) );
+		$log_dir = self::get_log_directory();
+		if ( false === $log_dir ) {
+			return;
+		}
 
-		$file_path = wpmastertoolkit_folders() . '/logs/wpmtk-' . wp_date( 'Y-m-d' ) . '.log';
+		$file_path = $log_dir . '/' . self::get_log_filename( 'wpmtk-' . wp_date( 'Y-m-d' ) );
 		//phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
 		$message   = '[' . wp_date( 'd-M-Y H:i:s' ) . '] ' . print_r( $message, true ) . "\n";
 
 		//phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		error_log( $message, 3, $file_path );
+	}
+
+	/**
+	 * Get a keyed filename for a log ID.
+	 *
+	 * @param string $file_id Log ID without its extension.
+	 * @return string
+	 */
+	private static function get_log_filename( $file_id ) {
+		return $file_id . '-' . hash_hmac( 'md5', $file_id, wp_salt( 'auth' ) ) . '.log';
+	}
+
+	/**
+	 * Prepare protection files and rename legacy logs without overwriting history.
+	 *
+	 * @param bool $for_write Whether protection is required for writing.
+	 * @return string|false Log directory, or false when preparation fails.
+	 */
+	private static function get_log_directory( $for_write = true ) {
+		global $wp_filesystem;
+		static $prepared_directory = null;
+
+		if ( null !== $prepared_directory ) {
+			return $prepared_directory;
+		}
+
+		wpmastertoolkit_register_private_folder( 'logs' );
+		$log_dir = wpmastertoolkit_folders() . '/logs';
+		if ( ! wpmastertoolkit_protect_private_folder( 'logs' ) ) {
+			return ! $for_write && is_dir( $log_dir ) ? $log_dir : false;
+		}
+
+		$legacy_files = glob( $log_dir . '/wpmtk-*.log' );
+		if ( false === $legacy_files ) {
+			return false;
+		}
+
+		foreach ( $legacy_files as $legacy_path ) {
+			$filename = wp_basename( $legacy_path );
+			if ( ! preg_match( '/^wpmtk-\d{4}-\d{2}-\d{2}\.log$/D', $filename ) ) {
+				continue;
+			}
+
+			if ( is_link( $legacy_path ) || ! is_file( $legacy_path ) ) {
+				return false;
+			}
+
+			$file_id     = basename( $filename, '.log' );
+			$destination = $log_dir . '/' . self::get_log_filename( $file_id );
+			if ( $wp_filesystem->exists( $destination ) ) {
+				$file_id    .= '-legacy-' . wp_generate_password( 16, false, false );
+				$destination = $log_dir . '/' . self::get_log_filename( $file_id );
+			}
+
+			if ( ! $wp_filesystem->move( $legacy_path, $destination, false ) ) {
+				return $for_write ? false : $log_dir;
+			}
+		}
+
+		$prepared_directory = $log_dir;
+
+		return $prepared_directory;
 	}
 
 	/**

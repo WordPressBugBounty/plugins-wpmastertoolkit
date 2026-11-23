@@ -4,7 +4,7 @@ Tags: all in one plugin, admin, security, disable features, easy to use
 Requires at least: 6.2.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.26.1
+Stable tag: 2.26.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
 
@@ -388,6 +388,12 @@ Please report security issues privately through the Patchstack Vulnerability Dis
 
 == Changelog ==
 
+= 2.26.2 =
+Fix: Improve wp-config.php updates and error handling across modules, including safer rollback when changing the database prefix.
+Security: Protect private storage and logs, and verify .htaccess changes before applying dependent settings.
+Security: Module: Code Snippets: Validate PHP syntax without executing it, secure snippet saves and generated files, and restrict shortcode execution to administrator-approved post and page content. Existing shortcode placements require administrator review and resaving; shortcode snippets are deprecated.
+Fix: Module: Disallow Bad Requests: Avoid false 403 responses for encoded spaces in query parameters.
+
 = 2.26.1 =
 Fix: Module: Media Encoder: Preserve the original image processing pipeline when applying compression quality settings.
 
@@ -402,13 +408,6 @@ Add: Module: Image Plugins: Show plugin icons beside names in the Installed Plug
 Update: Module: Media Library Post Folders: Move media between folders using drag and drop, with feedback for successful and failed moves.
 Fix: Module: Media Encoder: Only read EXIF orientation data from JPEG images to avoid errors with other formats.
 Fix: Module: SMTP Mailer: Correct PHP mailer settings storage and preserve saved sender settings when sanitizing provider options.
-
-= 2.25.0 =
-Add: Pro Module: Local Google Font: Host Google Fonts locally to improve performance and comply with privacy regulations.
-Add: Pro Module: Media Trash: Manage and restore deleted media items from the WordPress media trash.
-Add: Pro Module: No Theme Switch: Lock the active theme by preventing users from switching themes.
-Add: Pro Module: Pixel Tag Manager: Manage Google Analytics, Google Tag Manager, Google Ads, Meta, TikTok, LinkedIn, Microsoft UET and Pinterest tracking tags, with consent controls and event configuration.
-Update: Module: Child Theme Generator: Respect theme-switching capabilities, safely handle generation actions and provide clearer generation status feedback when activation is unavailable.
 
 
 [See changelog for all versions.](https://wpmastertoolkit.com/en/changelog/?utm_source=readme-wordpress-org&utm_medium=readme&utm_campaign=changelog&utm_content=full-changelog)

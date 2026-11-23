@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WPMasterToolKit\n"
 "Report-Msgid-Bugs-To: Webdeclic <contact@webdeclic.com>\n"
-"POT-Creation-Date: 2026-11-09 15:32+0000\n"
+"POT-Creation-Date: 2026-11-19 14:15+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Webdeclic <contact@webdeclic.com>\n"
 "Language-Team: Webdeclic <contact@webdeclic.com>\n"
@@ -117,10 +117,10 @@ msgstr ""
 
 #: admin/assets/src/js/components/comment-on-everything/panel.js:219
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:86
-#: admin/modules/core/class-code-snippets.php:250 admin/modules/core/class-code-snippets.php:738
+#: admin/modules/core/class-code-snippets.php:251 admin/modules/core/class-code-snippets.php:743
 #: admin/modules/core/class-comment-on-everything.php:676 admin/modules/core/class-comment-on-everything.php:699
-#: admin/modules/core/class-redirect-manager.php:2140
-#: admin/modules/core/class-register-custom-content-types.php:183 admin/modules/pro/class-link-shortener.php:123
+#: admin/modules/core/class-redirect-manager.php:2166
+#: admin/modules/core/class-register-custom-content-types.php:184 admin/modules/pro/class-link-shortener.php:123
 #: admin/templates/core/register-custom-content-types/edit-post-cpt.php:51
 #: admin/templates/core/register-custom-content-types/edit-taxonomy.php:51
 #: admin/templates/pro/link-shortener/edit-post.php:44
@@ -144,7 +144,7 @@ msgstr ""
 
 #: admin/assets/src/js/components/comment-on-everything/panel.js:227
 #: admin/assets/src/js/core/admin-boost.js:1389 admin/helpers/core/mail-catcher/class-logs-list-table.php:71
-#: admin/modules/core/class-register-custom-content-types.php:134
+#: admin/modules/core/class-register-custom-content-types.php:135
 msgid "All"
 msgstr ""
 
@@ -353,7 +353,7 @@ msgstr ""
 #: admin/helpers/core/redirect-manager/class-logs-list-table.php:160
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:71
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:149
-#: admin/helpers/pro/cron-manager/class-event-list-table.php:379 admin/modules/core/class-code-snippets.php:273
+#: admin/helpers/pro/cron-manager/class-event-list-table.php:379 admin/modules/core/class-code-snippets.php:274
 #: admin/modules/core/class-limit-login-attempts.php:636
 #: admin/modules/core/class-media-library-post-folders.php:370 admin/modules/core/class-temporary-login.php:434
 #: admin/modules/pro/class-admin-menu-organizer.php:916
@@ -661,9 +661,9 @@ msgstr ""
 msgid "Remove page exclusion"
 msgstr ""
 
-#: admin/assets/src/js/core/admin-boost.js:991 admin/modules/core/class-advanced-debug-mode.php:380
-#: admin/modules/core/class-advanced-debug-mode.php:391 admin/modules/core/class-advanced-debug-mode.php:402
-#: admin/modules/core/class-redirect-manager.php:1729 admin/modules/core/class-redirect-manager.php:1796
+#: admin/assets/src/js/core/admin-boost.js:991 admin/modules/core/class-advanced-debug-mode.php:399
+#: admin/modules/core/class-advanced-debug-mode.php:410 admin/modules/core/class-advanced-debug-mode.php:421
+#: admin/modules/core/class-redirect-manager.php:1755 admin/modules/core/class-redirect-manager.php:1822
 #: admin/templates/core/admin-boost/settings.php:89 admin/templates/core/admin-boost/settings.php:182
 msgid "Enabled"
 msgstr ""
@@ -767,88 +767,103 @@ msgstr ""
 msgid "Discussions could not be loaded."
 msgstr ""
 
-#: admin/class-logs.php:24 admin/class-logs.php:74 admin/class-logs.php:75
+#: admin/class-htaccess.php:152
+msgid ""
+"The .htaccess write failed. The file may be incomplete; manual recovery may be required. Do not retry blindly."
+msgstr ""
+
+#: admin/class-htaccess.php:153
+msgid ""
+"The .htaccess change was refused. Check direct filesystem access, file permissions, and plugin section "
+"markers before retrying."
+msgstr ""
+
+#: admin/class-logs.php:24 admin/class-logs.php:78 admin/class-logs.php:79
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:90
-#: admin/modules/core/class-redirect-manager.php:1667 admin/modules/core/class-redirect-manager.php:1678
-#: admin/modules/core/class-redirect-manager.php:2218
+#: admin/modules/core/class-redirect-manager.php:1693 admin/modules/core/class-redirect-manager.php:1704
+#: admin/modules/core/class-redirect-manager.php:2244
 msgid "Logs"
 msgstr ""
 
-#: admin/class-logs.php:45
+#: admin/class-logs.php:49
 msgid "No log files available."
 msgstr ""
 
-#: admin/class-logs.php:46
+#: admin/class-logs.php:50
 msgid "Select a log file"
 msgstr ""
 
-#: admin/class-logs.php:47
+#: admin/class-logs.php:51
 msgid "Error loading log files"
 msgstr ""
 
-#: admin/class-logs.php:48
+#: admin/class-logs.php:52
 msgid "Error loading log content"
 msgstr ""
 
-#: admin/class-logs.php:49
+#: admin/class-logs.php:53
 msgid "Error downloading log file"
 msgstr ""
 
-#: admin/class-logs.php:50
+#: admin/class-logs.php:54
 msgid "Please select a log file first"
 msgstr ""
 
-#: admin/class-logs.php:51
+#: admin/class-logs.php:55
 msgid "Delete logs older than how many days?"
 msgstr ""
 
-#: admin/class-logs.php:52
+#: admin/class-logs.php:56
 msgid "Please enter a valid number of days"
 msgstr ""
 
-#: admin/class-logs.php:53
+#: admin/class-logs.php:57
 msgid "Please enter a number of days"
 msgstr ""
 
-#: admin/class-logs.php:54
+#: admin/class-logs.php:58
 msgid "Are you sure you want to delete logs older than"
 msgstr ""
 
-#: admin/class-logs.php:55
+#: admin/class-logs.php:59
 msgid "days?"
 msgstr ""
 
-#: admin/class-logs.php:56
+#: admin/class-logs.php:60
 msgid "Error clearing logs"
 msgstr ""
 
-#: admin/class-logs.php:57
+#: admin/class-logs.php:61
 msgid "New entries detected"
 msgstr ""
 
-#: admin/class-logs.php:58
+#: admin/class-logs.php:62
 msgid "No new entries"
 msgstr ""
 
-#: admin/class-logs.php:106 admin/class-logs.php:200 admin/class-logs.php:265 admin/class-logs.php:311
+#: admin/class-logs.php:110 admin/class-logs.php:212 admin/class-logs.php:277 admin/class-logs.php:326
 msgid "Invalid nonce. Please refresh the page and try again."
 msgstr ""
 
-#: admin/class-logs.php:111 admin/class-logs.php:205 admin/class-logs.php:270 admin/class-logs.php:316
+#: admin/class-logs.php:115 admin/class-logs.php:217 admin/class-logs.php:282 admin/class-logs.php:331
 #: admin/class-settings.php:750 admin/class-settings.php:953
 #: admin/modules/core/class-blacklisted-usernames.php:151 admin/modules/core/class-content-duplication.php:52
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: admin/class-logs.php:213 admin/class-logs.php:324
+#: admin/class-logs.php:120 admin/class-logs.php:290
+msgid "Unable to prepare the log directory."
+msgstr ""
+
+#: admin/class-logs.php:225 admin/class-logs.php:339
 msgid "Invalid filename"
 msgstr ""
 
-#: admin/class-logs.php:234 admin/class-logs.php:239 admin/class-logs.php:245
+#: admin/class-logs.php:246 admin/class-logs.php:251 admin/class-logs.php:257
 msgid "Unable to read log file"
 msgstr ""
 
-#: admin/class-logs.php:294
+#: admin/class-logs.php:309
 #, php-format
 msgid "%d log file(s) deleted successfully."
 msgstr ""
@@ -2465,7 +2480,7 @@ msgstr ""
 #: admin/helpers/pro/social-login/apple.php:73 admin/helpers/pro/social-login/facebook.php:73
 #: admin/helpers/pro/social-login/github.php:73 admin/helpers/pro/social-login/linkedin.php:71
 #: admin/helpers/pro/social-login/microsoft.php:75 admin/helpers/pro/social-login/twitter.php:86
-#: admin/helpers/pro/social-login/wordpress.php:73 admin/modules/core/class-code-snippets.php:177
+#: admin/helpers/pro/social-login/wordpress.php:73 admin/modules/core/class-code-snippets.php:178
 #: admin/modules/core/class-white-label-cms.php:1376
 msgid "Settings"
 msgstr ""
@@ -2966,17 +2981,17 @@ msgstr ""
 msgid "You are not allowed to access this page."
 msgstr ""
 
-#: admin/class-onboarding.php:183 includes/class-wp-mastertoolkit.php:254 licensing/src/Settings.php:379
+#: admin/class-onboarding.php:183 includes/class-wp-mastertoolkit.php:263 licensing/src/Settings.php:379
 msgid "https://wpmastertoolkit.com/en/products-2/wpmastertoolkit-pro/"
 msgstr ""
 
 #: admin/class-onboarding.php:199 admin/class-onboarding.php:363 admin/modules/core/class-admin-boost.php:773
 #: admin/modules/core/class-duplicate-menu.php:39 admin/modules/core/class-mail-catcher.php:158
-#: admin/modules/core/class-maintenance-mode.php:233 admin/modules/core/class-media-encoder.php:726
+#: admin/modules/core/class-maintenance-mode.php:233 admin/modules/core/class-media-encoder.php:743
 #: admin/modules/core/class-meta-debugger.php:257
-#: admin/modules/core/class-register-custom-content-types.php:1514
+#: admin/modules/core/class-register-custom-content-types.php:1519
 #: admin/modules/core/class-search-replace-in-database.php:103 admin/modules/core/class-smtp-mailer.php:393
-#: admin/modules/pro/class-download-medias-as-zip.php:172 admin/modules/pro/class-download-medias-as-zip.php:218
+#: admin/modules/pro/class-download-medias-as-zip.php:173 admin/modules/pro/class-download-medias-as-zip.php:219
 #: admin/modules/pro/class-generate-alt-text-with-ai.php:292
 msgid "You are not allowed to perform this action."
 msgstr ""
@@ -3037,7 +3052,7 @@ msgstr ""
 msgid "Parse error: syntax error, unexpected end of snippet"
 msgstr ""
 
-#: admin/class-settings.php:94 admin/modules/core/class-redirect-manager.php:2185
+#: admin/class-settings.php:94 admin/modules/core/class-redirect-manager.php:2211
 #: admin/templates/core/page-onboarding.php:103
 msgid "Modules"
 msgstr ""
@@ -3046,7 +3061,7 @@ msgstr ""
 msgid "WPMasterToolkit Settings"
 msgstr ""
 
-#: admin/class-settings.php:108 admin/modules/core/class-media-encoder.php:450
+#: admin/class-settings.php:108 admin/modules/core/class-media-encoder.php:467
 #: admin/templates/core/page-settings.php:20 admin/templates/core/submenu/header.php:22
 msgid "WPMasterToolkit"
 msgstr ""
@@ -3105,7 +3120,7 @@ msgstr ""
 
 #: admin/class-surecart.php:130 admin/modules/core/class-mail-catcher.php:943
 #: admin/templates/core/page-settings.php:160 admin/templates/core/page-settings.php:348
-#: admin/templates/core/page-settings.php:349 includes/class-wp-mastertoolkit.php:262
+#: admin/templates/core/page-settings.php:349 includes/class-wp-mastertoolkit.php:271
 msgid "Upgrade Pro"
 msgstr ""
 
@@ -3133,10 +3148,22 @@ msgstr ""
 msgid " Upgrade to <a href=\"%1$s\">WPMasterToolkit Pro</a> to unlock more features."
 msgstr ""
 
+#: admin/class-wp-config.php:165
+msgid ""
+"The configuration write failed. The configuration file may be incomplete; manual recovery may be required. Do "
+"not retry blindly."
+msgstr ""
+
+#: admin/class-wp-config.php:166
+msgid ""
+"The configuration change was refused. Check direct filesystem access and ensure target definitions are "
+"unique, unconditional, and supported literals before retrying."
+msgstr ""
+
 #: admin/helpers/core/activity-log/class-wpmastertoolkit-activity-log-comments.php:26
 #: admin/helpers/core/comment-on-everything/class-contexts.php:63
 #: admin/modules/core/class-comment-on-everything.php:486 admin/modules/core/class-enhance-list-tables.php:537
-#: admin/modules/core/class-register-custom-content-types.php:1014
+#: admin/modules/core/class-register-custom-content-types.php:1019
 msgid "Comments"
 msgstr ""
 
@@ -3673,7 +3700,7 @@ msgstr ""
 #: admin/helpers/core/activity-log/class-wpmastertoolkit-activity-log-site.php:138
 #: admin/modules/core/class-child-theme-generator.php:411 admin/modules/core/class-comment-on-everything.php:664
 #: admin/modules/core/class-comment-on-everything.php:698
-#: admin/modules/core/class-register-custom-content-types.php:1011
+#: admin/modules/core/class-register-custom-content-types.php:1016
 msgid "Author"
 msgstr ""
 
@@ -4674,12 +4701,12 @@ msgid "Model"
 msgstr ""
 
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:89
-#: admin/modules/core/class-redirect-manager.php:2202
+#: admin/modules/core/class-redirect-manager.php:2228
 msgid "Query Parameters"
 msgstr ""
 
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:133
-#: admin/modules/core/class-register-custom-content-types.php:132
+#: admin/modules/core/class-register-custom-content-types.php:133
 #: admin/modules/core/class-temporary-login.php:431 admin/modules/pro/class-post-type-switcher.php:203
 #: admin/templates/core/file-manager/views/default.php:174 admin/templates/core/file-manager/views/view.php:101
 msgid "Edit"
@@ -4690,8 +4717,8 @@ msgstr ""
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:231
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:243
 #: admin/helpers/core/redirect-manager/class-redirects-list-table.php:255
-#: admin/modules/core/class-register-custom-content-types.php:205
-#: admin/modules/core/class-register-custom-content-types.php:221
+#: admin/modules/core/class-register-custom-content-types.php:206
+#: admin/modules/core/class-register-custom-content-types.php:222
 msgid "Unknown"
 msgstr ""
 
@@ -6461,9 +6488,9 @@ msgstr ""
 
 #: admin/helpers/pro/pixel-tag-manager/provider-abstract.php:129
 #: admin/helpers/pro/pixel-tag-manager/provider-abstract.php:149
-#: admin/modules/core/class-advanced-debug-mode.php:380 admin/modules/core/class-advanced-debug-mode.php:391
-#: admin/modules/core/class-advanced-debug-mode.php:402 admin/modules/core/class-redirect-manager.php:1730
-#: admin/modules/core/class-redirect-manager.php:1795
+#: admin/modules/core/class-advanced-debug-mode.php:399 admin/modules/core/class-advanced-debug-mode.php:410
+#: admin/modules/core/class-advanced-debug-mode.php:421 admin/modules/core/class-redirect-manager.php:1756
+#: admin/modules/core/class-redirect-manager.php:1821
 msgid "Disabled"
 msgstr ""
 
@@ -7434,12 +7461,12 @@ msgstr ""
 #: admin/modules/core/class-activity-log.php:802 admin/modules/core/class-activity-log.php:1196
 #: admin/modules/core/class-activity-log.php:1224 admin/modules/core/class-activity-log.php:1272
 #: admin/modules/core/class-activity-log.php:1310 admin/modules/core/class-activity-log.php:1360
-#: admin/modules/core/class-advanced-debug-mode.php:442 admin/modules/core/class-advanced-debug-mode.php:460
-#: admin/modules/core/class-advanced-debug-mode.php:488 admin/modules/core/class-captcha-login-form.php:1590
+#: admin/modules/core/class-advanced-debug-mode.php:461 admin/modules/core/class-advanced-debug-mode.php:479
+#: admin/modules/core/class-advanced-debug-mode.php:507 admin/modules/core/class-captcha-login-form.php:1590
 #: admin/modules/core/class-comment-on-everything.php:519 admin/modules/core/class-comment-on-everything.php:570
 #: admin/modules/core/class-comment-on-everything.php:647
 #: admin/modules/core/class-media-library-post-folders.php:385 admin/modules/core/class-meta-debugger.php:238
-#: admin/modules/core/class-redirect-manager.php:2187 admin/modules/core/class-redirect-manager.php:2220
+#: admin/modules/core/class-redirect-manager.php:2213 admin/modules/core/class-redirect-manager.php:2246
 #: admin/modules/core/class-search-replace-in-database.php:1366
 #: admin/modules/core/class-search-replace-in-database.php:1563
 #: admin/modules/core/class-search-replace-in-database.php:1616 admin/modules/core/class-smtp-mailer.php:1447
@@ -7836,161 +7863,167 @@ msgstr ""
 msgid "Download adminer"
 msgstr ""
 
-#: admin/modules/core/class-adminer.php:604 admin/modules/core/class-redirect-manager.php:2326
+#: admin/modules/core/class-adminer.php:604 admin/modules/core/class-redirect-manager.php:2352
 #: admin/templates/core/file-manager/views/default.php:179 admin/templates/core/file-manager/views/view.php:78
 #: admin/templates/core/page-settings-tabs/settings.php:52 admin/templates/pro/page-logs.php:51
 msgid "Download"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:42
+#: admin/modules/core/class-advanced-debug-mode.php:43
 msgid "Advanced Debug Mode"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:240
+#: admin/modules/core/class-advanced-debug-mode.php:241
 msgid "Loading logs..."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:241
+#: admin/modules/core/class-advanced-debug-mode.php:242
 msgid "Display cleared. Start streaming to view logs..."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:242
+#: admin/modules/core/class-advanced-debug-mode.php:243
 msgid "Are you sure you want to permanently delete the debug.log file?"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:243 admin/modules/core/class-advanced-debug-mode.php:684
+#: admin/modules/core/class-advanced-debug-mode.php:244 admin/modules/core/class-advanced-debug-mode.php:692
 msgid "Log file deleted successfully."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:244
+#: admin/modules/core/class-advanced-debug-mode.php:245
 msgid "Error: "
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:245
+#: admin/modules/core/class-advanced-debug-mode.php:246
 msgid "Unknown error"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:246 admin/modules/core/class-advanced-debug-mode.php:686
+#: admin/modules/core/class-advanced-debug-mode.php:247 admin/modules/core/class-advanced-debug-mode.php:694
 msgid "Failed to delete log file."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:247
+#: admin/modules/core/class-advanced-debug-mode.php:248
 msgid "[ERROR] Failed to fetch logs"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:363
+#: admin/modules/core/class-advanced-debug-mode.php:283
+msgid ""
+"Unable to prepare protection for the debug log directory. Check directory permissions and existing protection "
+"files."
+msgstr ""
+
+#: admin/modules/core/class-advanced-debug-mode.php:382
 msgid ""
 "Enable WordPress debug mode with logging. WP_DEBUG, WP_DEBUG_LOG and WP_DEBUG_DISPLAY constants are managed "
 "automatically."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:368
+#: admin/modules/core/class-advanced-debug-mode.php:387
 msgid "Debug Mode Status"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:375
+#: admin/modules/core/class-advanced-debug-mode.php:394
 msgid "Current configuration:"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:384
+#: admin/modules/core/class-advanced-debug-mode.php:403
 msgid "Note: Saving settings will enable debug mode."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:395
+#: admin/modules/core/class-advanced-debug-mode.php:414
 msgid "Note: Saving settings will enable debug logging."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:407
+#: admin/modules/core/class-advanced-debug-mode.php:426
 msgid "Logs are saved to:"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:424
+#: admin/modules/core/class-advanced-debug-mode.php:443
 msgid "Display Errors"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:428
+#: admin/modules/core/class-advanced-debug-mode.php:447
 msgid "Enable WP_DEBUG_DISPLAY to show errors on screen. Not recommended for production sites."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:442
+#: admin/modules/core/class-advanced-debug-mode.php:461
 msgid "Protect Debug Logs"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:446
+#: admin/modules/core/class-advanced-debug-mode.php:465
 msgid ""
 "Prevent direct HTTP access to debug.log file. Adds rules to .htaccess (Apache) or provides nginx "
 "configuration snippet to block access."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:460
+#: admin/modules/core/class-advanced-debug-mode.php:479
 msgid "Use Custom Log Folder"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:468
+#: admin/modules/core/class-advanced-debug-mode.php:487
 #, php-format
 msgid "Move debug logs to a custom protected folder: %s"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:488
+#: admin/modules/core/class-advanced-debug-mode.php:507
 msgid "Daily Log Files"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:494
+#: admin/modules/core/class-advanced-debug-mode.php:513
 msgid ""
 "Create daily log files with date suffix (debug-YYYY-MM-DD.log). Only works with Custom Log Folder enabled."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:505 admin/modules/core/class-maintenance-mode.php:694
+#: admin/modules/core/class-advanced-debug-mode.php:524 admin/modules/core/class-maintenance-mode.php:694
 #: admin/modules/core/class-maintenance-mode.php:752 admin/modules/core/class-maintenance-mode.php:793
-#: admin/modules/core/class-move-login-url.php:934
+#: admin/modules/core/class-move-login-url.php:939
 msgid "This feature is only available in the Pro version."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:510
+#: admin/modules/core/class-advanced-debug-mode.php:529
 msgid "Live Log Viewer"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:512
+#: admin/modules/core/class-advanced-debug-mode.php:531
 msgid "Stream debug logs in real-time:"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:515
+#: admin/modules/core/class-advanced-debug-mode.php:534
 msgid "Start Streaming"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:516
+#: admin/modules/core/class-advanced-debug-mode.php:535
 msgid "Stop Streaming"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:517
+#: admin/modules/core/class-advanced-debug-mode.php:536
 msgid "Clear Display"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:518
+#: admin/modules/core/class-advanced-debug-mode.php:537
 msgid "Download Log"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:519
+#: admin/modules/core/class-advanced-debug-mode.php:538
 msgid "Delete Log File"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:524
+#: admin/modules/core/class-advanced-debug-mode.php:543
 msgid "Wrap lines"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:531
+#: admin/modules/core/class-advanced-debug-mode.php:550
 msgid "Click \"Start Streaming\" to view live logs..."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:572 admin/modules/core/class-advanced-debug-mode.php:660
+#: admin/modules/core/class-advanced-debug-mode.php:580 admin/modules/core/class-advanced-debug-mode.php:668
 msgid "This feature is only available in PRO version."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:577 admin/modules/core/class-advanced-debug-mode.php:665
+#: admin/modules/core/class-advanced-debug-mode.php:585 admin/modules/core/class-advanced-debug-mode.php:673
 msgid "Security check failed."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:581 admin/modules/core/class-advanced-debug-mode.php:669
+#: admin/modules/core/class-advanced-debug-mode.php:589 admin/modules/core/class-advanced-debug-mode.php:677
 #: admin/modules/core/class-media-library-post-folders.php:553
 #: admin/modules/core/class-media-library-post-folders.php:648
 #: admin/modules/core/class-media-library-post-folders.php:686
@@ -8006,23 +8039,23 @@ msgstr ""
 msgid "Insufficient permissions."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:588
+#: admin/modules/core/class-advanced-debug-mode.php:596
 msgid "No debug.log file found. Logs will appear here once errors are logged."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:607
+#: admin/modules/core/class-advanced-debug-mode.php:615
 msgid "[LOG FILE WAS TRUNCATED OR MODIFIED - RELOADING]"
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:620 admin/modules/core/class-advanced-debug-mode.php:639
+#: admin/modules/core/class-advanced-debug-mode.php:628 admin/modules/core/class-advanced-debug-mode.php:647
 msgid "Failed to open log file."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:675
+#: admin/modules/core/class-advanced-debug-mode.php:683
 msgid "Log file does not exist."
 msgstr ""
 
-#: admin/modules/core/class-advanced-debug-mode.php:680
+#: admin/modules/core/class-advanced-debug-mode.php:688
 msgid "Log file is not writable."
 msgstr ""
 
@@ -8050,8 +8083,14 @@ msgstr ""
 msgid "Auto Regenerate Salt Keys"
 msgstr ""
 
-#: admin/modules/core/class-auto-regenerate-salt-keys.php:167
+#: admin/modules/core/class-auto-regenerate-salt-keys.php:166
 msgid "Select a valid salt key regeneration schedule."
+msgstr ""
+
+#: admin/modules/core/class-auto-regenerate-salt-keys.php:253
+msgid ""
+"Salt regeneration failed. Check the configuration error log before retrying; a failed direct write may "
+"require manual recovery."
 msgstr ""
 
 #: admin/modules/core/class-auto-regenerate-salt-keys.php:283
@@ -8082,7 +8121,7 @@ msgid ""
 msgstr ""
 
 #: admin/modules/core/class-auto-regenerate-salt-keys.php:313
-#: admin/modules/pro/class-change-database-prefix.php:287
+#: admin/modules/pro/class-change-database-prefix.php:297
 msgid "Change Now"
 msgstr ""
 
@@ -8147,18 +8186,18 @@ msgstr ""
 
 #: admin/modules/core/class-blacklisted-usernames.php:157 admin/modules/core/class-duplicate-menu.php:44
 #: admin/modules/core/class-mail-catcher.php:163 admin/modules/core/class-maintenance-mode.php:238
-#: admin/modules/core/class-media-encoder.php:740 admin/modules/core/class-media-encoder.php:796
-#: admin/modules/core/class-media-encoder.php:866 admin/modules/core/class-media-encoder.php:904
-#: admin/modules/core/class-media-encoder.php:917 admin/modules/core/class-media-encoder.php:924
-#: admin/modules/core/class-media-encoder.php:937 admin/modules/core/class-media-encoder.php:963
-#: admin/modules/core/class-media-encoder.php:1039 admin/modules/core/class-media-encoder.php:1070
-#: admin/modules/core/class-media-encoder.php:1106 admin/modules/core/class-media-encoder.php:1136
-#: admin/modules/core/class-media-encoder.php:1149 admin/modules/core/class-media-encoder.php:1156
-#: admin/modules/core/class-media-encoder.php:1169 admin/modules/core/class-meta-debugger.php:253
-#: admin/modules/core/class-register-custom-content-types.php:1519
-#: admin/modules/core/class-register-custom-content-types.php:1859
+#: admin/modules/core/class-media-encoder.php:757 admin/modules/core/class-media-encoder.php:813
+#: admin/modules/core/class-media-encoder.php:883 admin/modules/core/class-media-encoder.php:921
+#: admin/modules/core/class-media-encoder.php:934 admin/modules/core/class-media-encoder.php:941
+#: admin/modules/core/class-media-encoder.php:954 admin/modules/core/class-media-encoder.php:980
+#: admin/modules/core/class-media-encoder.php:1056 admin/modules/core/class-media-encoder.php:1087
+#: admin/modules/core/class-media-encoder.php:1123 admin/modules/core/class-media-encoder.php:1153
+#: admin/modules/core/class-media-encoder.php:1166 admin/modules/core/class-media-encoder.php:1173
+#: admin/modules/core/class-media-encoder.php:1186 admin/modules/core/class-meta-debugger.php:253
+#: admin/modules/core/class-register-custom-content-types.php:1524
+#: admin/modules/core/class-register-custom-content-types.php:1864
 #: admin/modules/core/class-search-replace-in-database.php:111 admin/modules/core/class-smtp-mailer.php:399
-#: admin/modules/pro/class-download-medias-as-zip.php:177 admin/modules/pro/class-download-medias-as-zip.php:223
+#: admin/modules/pro/class-download-medias-as-zip.php:178 admin/modules/pro/class-download-medias-as-zip.php:224
 #: admin/modules/pro/class-generate-alt-text-with-ai.php:306
 #: admin/modules/pro/class-generate-alt-text-with-ai.php:350
 #: admin/modules/pro/class-generate-alt-text-with-ai.php:363
@@ -8555,7 +8594,7 @@ msgid "Author URI"
 msgstr ""
 
 #: admin/modules/core/class-child-theme-generator.php:434
-#: admin/modules/core/class-register-custom-content-types.php:584
+#: admin/modules/core/class-register-custom-content-types.php:585
 msgid "Tags"
 msgstr ""
 
@@ -8567,9 +8606,9 @@ msgstr ""
 msgid "Only letters, numbers, underscores and hyphens are allowed."
 msgstr ""
 
-#: admin/modules/core/class-child-theme-generator.php:456 admin/modules/core/class-code-snippets.php:736
-#: admin/modules/core/class-register-custom-content-types.php:377
-#: admin/modules/core/class-register-custom-content-types.php:578
+#: admin/modules/core/class-child-theme-generator.php:456 admin/modules/core/class-code-snippets.php:741
+#: admin/modules/core/class-register-custom-content-types.php:378
+#: admin/modules/core/class-register-custom-content-types.php:579
 #: admin/modules/pro/class-custom-login-design.php:4303 admin/templates/pro/link-shortener/edit-post.php:90
 msgid "Description"
 msgstr ""
@@ -8587,7 +8626,7 @@ msgid "Preview & generation"
 msgstr ""
 
 #: admin/modules/core/class-child-theme-generator.php:475 admin/modules/core/class-maintenance-mode.php:739
-#: admin/modules/core/class-maintenance-mode.php:742 admin/modules/core/class-media-encoder.php:2983
+#: admin/modules/core/class-maintenance-mode.php:742 admin/modules/core/class-media-encoder.php:3001
 msgid "Preview"
 msgstr ""
 
@@ -8694,213 +8733,213 @@ msgstr ""
 msgid "Remove 'Howdy'"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:65
+#: admin/modules/core/class-code-snippets.php:66
 msgid "Include file"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:67
+#: admin/modules/core/class-code-snippets.php:68
 msgid ""
 "The code will be included in your website. You can used add_action or add_filter in this type of snippet. The "
 "code is included before WordPress hooks."
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:70
+#: admin/modules/core/class-code-snippets.php:71
 msgid "Shortcode"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:72
+#: admin/modules/core/class-code-snippets.php:73
 msgid "The code will be used as a shortcode. Don't use WordPress hooks in this method."
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:84
+#: admin/modules/core/class-code-snippets.php:85
 msgctxt "Post Type General Name"
 msgid "Code Snippets"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:85
+#: admin/modules/core/class-code-snippets.php:86
 msgctxt "Post Type Singular Name"
 msgid "Code Snippets"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:86 admin/modules/core/class-code-snippets.php:87
-#: admin/modules/core/class-code-snippets.php:114
+#: admin/modules/core/class-code-snippets.php:87 admin/modules/core/class-code-snippets.php:88
+#: admin/modules/core/class-code-snippets.php:115
 msgid "Code Snippets"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:88
+#: admin/modules/core/class-code-snippets.php:89
 msgid "Snippet Archives"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:89
+#: admin/modules/core/class-code-snippets.php:90
 msgid "Snippet Attributes"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:90
+#: admin/modules/core/class-code-snippets.php:91
 msgid "Parent Snippet:"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:91
+#: admin/modules/core/class-code-snippets.php:92
 msgid "All Snippets"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:92
+#: admin/modules/core/class-code-snippets.php:93
 msgid "Add New Snippet"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:93 admin/modules/core/class-register-custom-content-types.php:130
-#: admin/modules/core/class-register-custom-content-types.php:407
+#: admin/modules/core/class-code-snippets.php:94 admin/modules/core/class-register-custom-content-types.php:131
+#: admin/modules/core/class-register-custom-content-types.php:408
 #: admin/modules/pro/class-my-account-menu-customizer.php:791
 msgid "Add New"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:94
+#: admin/modules/core/class-code-snippets.php:95
 msgid "New Snippet"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:95
+#: admin/modules/core/class-code-snippets.php:96
 msgid "Edit Snippet"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:96
+#: admin/modules/core/class-code-snippets.php:97
 msgid "Update Snippet"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:97
+#: admin/modules/core/class-code-snippets.php:98
 msgid "View Snippet"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:98
+#: admin/modules/core/class-code-snippets.php:99
 msgid "View Snippets"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:99
+#: admin/modules/core/class-code-snippets.php:100
 msgid "Search Snippet"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:100 licensing/src/Client.php:311
+#: admin/modules/core/class-code-snippets.php:101 licensing/src/Client.php:311
 msgid "Not found"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:101
+#: admin/modules/core/class-code-snippets.php:102
 msgid "Not found in Trash"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:102 admin/modules/core/class-register-custom-content-types.php:447
+#: admin/modules/core/class-code-snippets.php:103 admin/modules/core/class-register-custom-content-types.php:448
 msgid "Featured Image"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:103
+#: admin/modules/core/class-code-snippets.php:104
 msgid "Set featured image"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:104
+#: admin/modules/core/class-code-snippets.php:105
 msgid "Remove featured image"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:105
+#: admin/modules/core/class-code-snippets.php:106
 msgid "Use as featured image"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:106
+#: admin/modules/core/class-code-snippets.php:107
 msgid "Insert into snippet"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:107
+#: admin/modules/core/class-code-snippets.php:108
 msgid "Uploaded to this snippet"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:108
+#: admin/modules/core/class-code-snippets.php:109
 msgid "Snippets list"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:109
+#: admin/modules/core/class-code-snippets.php:110
 msgid "Snippets list navigation"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:110
+#: admin/modules/core/class-code-snippets.php:111
 msgid "Filter snippet list"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:115
+#: admin/modules/core/class-code-snippets.php:116
 msgid "Add custom code snippets to your website."
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:157
+#: admin/modules/core/class-code-snippets.php:158
 msgid "Code editor"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:166
+#: admin/modules/core/class-code-snippets.php:167
 msgid "Informations"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:187
+#: admin/modules/core/class-code-snippets.php:188
 msgid "Snippet Description"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:213
+#: admin/modules/core/class-code-snippets.php:214
 msgid "Snippet Error:"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:217
+#: admin/modules/core/class-code-snippets.php:218
 msgid "Exemple of Include file content"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:222
+#: admin/modules/core/class-code-snippets.php:223
 msgid "END Exemple of Include file content"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:223
+#: admin/modules/core/class-code-snippets.php:224
 msgid "Exemple of Shortcode content"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:225
+#: admin/modules/core/class-code-snippets.php:226
 msgid "END Exemple of Shortcode content"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:229 admin/modules/core/class-custom-admin-css.php:213
+#: admin/modules/core/class-code-snippets.php:230 admin/modules/core/class-custom-admin-css.php:213
 #: admin/modules/core/class-custom-frontend-css.php:218
 #: admin/modules/core/class-insert-head-body-footer-code.php:298
 #: admin/modules/core/class-insert-head-body-footer-code.php:319
 #: admin/modules/core/class-insert-head-body-footer-code.php:340 admin/modules/core/class-manage-ads-txt.php:248
 #: admin/modules/core/class-manage-ads-txt.php:264 admin/modules/core/class-manage-robots-txt.php:232
-#: admin/modules/core/class-register-custom-content-types.php:1894
+#: admin/modules/core/class-register-custom-content-types.php:1899
 msgid "Toggle fullscreen"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:245
+#: admin/modules/core/class-code-snippets.php:246
 msgid "Update"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:245 admin/modules/core/class-code-snippets.php:279
+#: admin/modules/core/class-code-snippets.php:246 admin/modules/core/class-code-snippets.php:280
 msgid "Publish"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:258
+#: admin/modules/core/class-code-snippets.php:259
 msgid "Snippet Type"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:297
+#: admin/modules/core/class-code-snippets.php:298
 msgid "⚠️ Warning: Please be careful when adding custom code snippets. Incorrect code can break your website."
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:298
+#: admin/modules/core/class-code-snippets.php:299
 msgid "Two types of snippets are available:"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:306
+#: admin/modules/core/class-code-snippets.php:307
 msgid "You can use JS in <script> tag or CSS in <style> tag in your snippet."
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:737 admin/modules/pro/class-media-replacement.php:332
+#: admin/modules/core/class-code-snippets.php:742 admin/modules/pro/class-media-replacement.php:332
 #: admin/modules/pro/class-media-replacement.php:358 admin/modules/pro/class-post-type-switcher.php:72
 msgid "Type"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:791
+#: admin/modules/core/class-code-snippets.php:796
 msgid "Regenerate Snippets Files"
 msgstr ""
 
-#: admin/modules/core/class-code-snippets.php:832
+#: admin/modules/core/class-code-snippets.php:837
 msgid "All active snippets have been regenerated."
 msgstr ""
 
@@ -9197,7 +9236,7 @@ msgstr ""
 msgid "Has child %s"
 msgstr ""
 
-#: admin/modules/core/class-content-order.php:207 admin/modules/core/class-register-custom-content-types.php:135
+#: admin/modules/core/class-content-order.php:207 admin/modules/core/class-register-custom-content-types.php:136
 msgid "View"
 msgstr ""
 
@@ -9356,7 +9395,7 @@ msgid "Featured image"
 msgstr ""
 
 #: admin/modules/core/class-enhance-list-tables.php:95
-#: admin/modules/core/class-register-custom-content-types.php:1013
+#: admin/modules/core/class-register-custom-content-types.php:1018
 msgid "Excerpt"
 msgstr ""
 
@@ -10145,7 +10184,7 @@ msgstr ""
 msgid "Remove Image"
 msgstr ""
 
-#: admin/modules/core/class-lock-admin-email.php:55 admin/modules/core/class-lock-site-url.php:60
+#: admin/modules/core/class-lock-admin-email.php:57 admin/modules/core/class-lock-site-url.php:66
 msgid "🔒 Locked for better security"
 msgstr ""
 
@@ -10222,7 +10261,7 @@ msgid ""
 "version."
 msgstr ""
 
-#: admin/modules/core/class-mail-catcher.php:920 admin/modules/core/class-media-encoder.php:3054
+#: admin/modules/core/class-mail-catcher.php:920 admin/modules/core/class-media-encoder.php:3072
 #: admin/templates/core/page-settings.php:24
 msgid "Pro"
 msgstr ""
@@ -10240,9 +10279,9 @@ msgstr ""
 msgid "Unlock %s more emails"
 msgstr ""
 
-#: admin/modules/core/class-mail-catcher.php:955 admin/modules/core/class-redirect-manager.php:2080
-#: admin/modules/core/class-redirect-manager.php:2276
-#: admin/modules/core/class-register-custom-content-types.php:136 admin/modules/pro/class-cron-manager.php:1246
+#: admin/modules/core/class-mail-catcher.php:955 admin/modules/core/class-redirect-manager.php:2106
+#: admin/modules/core/class-redirect-manager.php:2302
+#: admin/modules/core/class-register-custom-content-types.php:137 admin/modules/pro/class-cron-manager.php:1246
 #: admin/templates/core/file-manager/views/edit.php:11 admin/templates/core/page-settings.php:35
 msgid "Search"
 msgstr ""
@@ -10354,7 +10393,7 @@ msgid "Logo"
 msgstr ""
 
 #: admin/modules/core/class-maintenance-mode.php:656 admin/modules/core/class-maintenance-mode.php:671
-#: admin/modules/core/class-redirect-manager.php:2313 admin/modules/core/class-white-label-cms.php:1153
+#: admin/modules/core/class-redirect-manager.php:2339 admin/modules/core/class-white-label-cms.php:1153
 #: admin/modules/core/class-white-label-cms.php:1192 admin/modules/core/class-white-label-cms.php:1223
 #: admin/modules/core/class-white-label-cms.php:1274 admin/templates/core/file-manager/views/navbar.php:25
 #: admin/templates/core/page-settings-tabs/settings.php:37
@@ -10487,289 +10526,289 @@ msgstr ""
 msgid "Media Encoder"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:424 admin/modules/core/class-media-encoder.php:508
-#: admin/modules/core/class-media-encoder.php:563
+#: admin/modules/core/class-media-encoder.php:441 admin/modules/core/class-media-encoder.php:525
+#: admin/modules/core/class-media-encoder.php:580
 msgid "Image already optimized."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:471
+#: admin/modules/core/class-media-encoder.php:488
 msgid "Image type not supported"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:596 admin/modules/core/class-media-encoder.php:601
-#: admin/modules/core/class-register-custom-content-types.php:1564
-#: admin/modules/core/class-register-custom-content-types.php:1568
-#: admin/modules/core/class-register-custom-content-types.php:1572
-#: admin/modules/core/class-register-custom-content-types.php:1576
+#: admin/modules/core/class-media-encoder.php:613 admin/modules/core/class-media-encoder.php:618
+#: admin/modules/core/class-register-custom-content-types.php:1569
+#: admin/modules/core/class-register-custom-content-types.php:1573
+#: admin/modules/core/class-register-custom-content-types.php:1577
+#: admin/modules/core/class-register-custom-content-types.php:1581
 #: admin/modules/pro/class-generate-alt-text-with-ai.php:226
 msgid "Every minute"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:745 admin/modules/core/class-media-encoder.php:752
-#: admin/modules/core/class-media-encoder.php:801 admin/modules/core/class-media-encoder.php:806
+#: admin/modules/core/class-media-encoder.php:762 admin/modules/core/class-media-encoder.php:769
+#: admin/modules/core/class-media-encoder.php:818 admin/modules/core/class-media-encoder.php:823
 msgid "No image uploaded, try again."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:874 admin/modules/core/class-media-encoder.php:971
+#: admin/modules/core/class-media-encoder.php:891 admin/modules/core/class-media-encoder.php:988
 msgid "Choose an image format and save the settings."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:879
+#: admin/modules/core/class-media-encoder.php:896
 msgid "No images to optimize."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:884
+#: admin/modules/core/class-media-encoder.php:901
 msgid "Bulk optimization is already running."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:921
+#: admin/modules/core/class-media-encoder.php:938
 msgid "Bulk optimization stopped."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:976 admin/modules/core/class-media-encoder.php:1044
-#: admin/modules/core/class-media-encoder.php:1075
+#: admin/modules/core/class-media-encoder.php:993 admin/modules/core/class-media-encoder.php:1061
+#: admin/modules/core/class-media-encoder.php:1092
 msgid "Invalid attachment id."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:982 admin/modules/core/class-media-encoder.php:986
+#: admin/modules/core/class-media-encoder.php:999 admin/modules/core/class-media-encoder.php:1003
 msgid "Already optimized."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:991
+#: admin/modules/core/class-media-encoder.php:1008
 msgid "Not a valid image."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1056
+#: admin/modules/core/class-media-encoder.php:1073
 msgid "Not optimized."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1111
+#: admin/modules/core/class-media-encoder.php:1128
 msgid "No images to migrate."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1116
+#: admin/modules/core/class-media-encoder.php:1133
 msgid "Bulk migration is already running."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1153
+#: admin/modules/core/class-media-encoder.php:1170
 msgid "Bulk migration stopped."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1867
+#: admin/modules/core/class-media-encoder.php:1885
 msgid "Optimize"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1871
+#: admin/modules/core/class-media-encoder.php:1889
 msgid "Migrate from quickWebP"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1900
+#: admin/modules/core/class-media-encoder.php:1918
 msgid "Original Image: "
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1908
+#: admin/modules/core/class-media-encoder.php:1926
 msgid "Save: "
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:1913
+#: admin/modules/core/class-media-encoder.php:1931
 msgid "Undo optimization"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2692
+#: admin/modules/core/class-media-encoder.php:2710
 msgid "Off"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2693 admin/modules/core/class-media-encoder.php:3025
+#: admin/modules/core/class-media-encoder.php:2711 admin/modules/core/class-media-encoder.php:3043
 msgid "WebP"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2694 admin/modules/core/class-media-encoder.php:3042
+#: admin/modules/core/class-media-encoder.php:2712 admin/modules/core/class-media-encoder.php:3060
 msgid "AVIF"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2698 admin/modules/core/class-media-encoder.php:3019
+#: admin/modules/core/class-media-encoder.php:2716 admin/modules/core/class-media-encoder.php:3037
 msgid "0% saved"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2702 admin/modules/core/class-media-encoder.php:3034
+#: admin/modules/core/class-media-encoder.php:2720 admin/modules/core/class-media-encoder.php:3052
 msgid "≈ −30% on average across a site"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2707 admin/modules/core/class-media-encoder.php:3051
+#: admin/modules/core/class-media-encoder.php:2725 admin/modules/core/class-media-encoder.php:3069
 msgid "≈ −50% on average across a site"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2721 admin/modules/core/class-media-encoder.php:2751
+#: admin/modules/core/class-media-encoder.php:2739 admin/modules/core/class-media-encoder.php:2769
 msgid "Recommended"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2732
+#: admin/modules/core/class-media-encoder.php:2750
 msgid "Low"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2733
+#: admin/modules/core/class-media-encoder.php:2751
 msgid "Medium"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2734
+#: admin/modules/core/class-media-encoder.php:2752
 msgid "High"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2735
+#: admin/modules/core/class-media-encoder.php:2753
 msgid "Extra High"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2739
+#: admin/modules/core/class-media-encoder.php:2757
 msgid "Smallest size"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2743
+#: admin/modules/core/class-media-encoder.php:2761
 msgid "Good balance"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2747
+#: admin/modules/core/class-media-encoder.php:2765
 msgid "High quality & good size"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2758
+#: admin/modules/core/class-media-encoder.php:2776
 msgid "Maximum quality"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2768
+#: admin/modules/core/class-media-encoder.php:2786
 msgid "Deactivate"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2769
+#: admin/modules/core/class-media-encoder.php:2787
 msgid "Use <picture> tags"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2770
+#: admin/modules/core/class-media-encoder.php:2788
 msgid "Use rewrite rules"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2851
+#: admin/modules/core/class-media-encoder.php:2869
 #, php-format
 msgid "Please deactivate %s plugin."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2899
+#: admin/modules/core/class-media-encoder.php:2917
 msgid ""
 "Automatically converts uploaded images to your selected format (WebP or AVIF) for better performance and "
 "reduced file size."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2905
+#: admin/modules/core/class-media-encoder.php:2923
 msgid "Image Format Optimization"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2911
+#: admin/modules/core/class-media-encoder.php:2929
 msgid ""
 "Select “Off” to disable image optimization, “WebP” for wide browser support, or “AVIF” for best compression "
 "and smaller file sizes."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2945
+#: admin/modules/core/class-media-encoder.php:2963
 msgid "Quality"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2951
+#: admin/modules/core/class-media-encoder.php:2969
 msgid ""
 "Choose the image quality level. Lower quality results in smaller file sizes, while higher quality provides "
 "better visuals but larger files."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:2996
+#: admin/modules/core/class-media-encoder.php:3014
 msgid "Preview on your typical photo"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3001
+#: admin/modules/core/class-media-encoder.php:3019
 #, php-format
 msgid "WebP saves %s on this photo"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3007
+#: admin/modules/core/class-media-encoder.php:3025
 #, php-format
 msgid "AVIF saves %s on this photo"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3014 admin/modules/core/class-social-login.php:831
+#: admin/modules/core/class-media-encoder.php:3032 admin/modules/core/class-social-login.php:831
 #: admin/modules/core/class-social-login.php:1086 admin/modules/core/class-social-login.php:1190
 #: admin/modules/core/class-social-login.php:1281 admin/modules/core/class-social-login.php:1442
 msgid "Original"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3020
+#: admin/modules/core/class-media-encoder.php:3038
 msgid "No compression applied"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3032 admin/modules/core/class-media-encoder.php:3049
+#: admin/modules/core/class-media-encoder.php:3050 admin/modules/core/class-media-encoder.php:3067
 msgid "on this photo"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3066
+#: admin/modules/core/class-media-encoder.php:3084
 msgid "Do not compress images already in same format"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3079
+#: admin/modules/core/class-media-encoder.php:3097
 msgid "Save original images"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3093
+#: admin/modules/core/class-media-encoder.php:3111
 msgid "Display images with new format on the site"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3099
+#: admin/modules/core/class-media-encoder.php:3117
 msgid ""
 "This option allows to override the original images by the new version (useless for images converted in import)"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3117
+#: admin/modules/core/class-media-encoder.php:3135
 msgid "Display mode required"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3121
+#: admin/modules/core/class-media-encoder.php:3139
 msgid ""
 "If you keep the original images, you also need to enable a display mode so the optimized files are actually "
 "served on the front end."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3128
+#: admin/modules/core/class-media-encoder.php:3146
 msgid "Bulk optimization"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3135
+#: admin/modules/core/class-media-encoder.php:3153
 msgid ""
 "When original images are not saved, newly uploaded images can be converted directly during upload. Bulk "
 "optimization of existing media does not replace the original attachment URL or extension shown in the media "
 "library."
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3142 admin/modules/core/class-media-encoder.php:3177
+#: admin/modules/core/class-media-encoder.php:3160 admin/modules/core/class-media-encoder.php:3195
 #: admin/modules/pro/class-custom-login-design.php:3858 admin/modules/pro/class-custom-login-design.php:4002
 #: admin/modules/pro/class-generate-alt-text-with-ai.php:930
 msgid "Start"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3149 admin/modules/core/class-media-encoder.php:3183
+#: admin/modules/core/class-media-encoder.php:3167 admin/modules/core/class-media-encoder.php:3201
 #: admin/modules/core/class-search-replace-in-database.php:1484
 #: admin/modules/core/class-search-replace-in-database.php:1527
 #: admin/modules/pro/class-generate-alt-text-with-ai.php:937
 msgid "Stop"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3169
+#: admin/modules/core/class-media-encoder.php:3187
 msgid "Bulk migration from QuickWebP"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3208
+#: admin/modules/core/class-media-encoder.php:3226
 msgid "Add image"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3234
+#: admin/modules/core/class-media-encoder.php:3252
 msgid "Original Image"
 msgstr ""
 
-#: admin/modules/core/class-media-encoder.php:3273
+#: admin/modules/core/class-media-encoder.php:3291
 msgid "Replace image"
 msgstr ""
 
@@ -11062,33 +11101,33 @@ msgstr ""
 msgid "Choose a valid login URL slug that is not reserved by WordPress."
 msgstr ""
 
-#: admin/modules/core/class-move-login-url.php:549
+#: admin/modules/core/class-move-login-url.php:554
 msgid "This feature is not enabled."
 msgstr ""
 
-#: admin/modules/core/class-move-login-url.php:597
+#: admin/modules/core/class-move-login-url.php:602
 msgid "This has been disabled"
 msgstr ""
 
-#: admin/modules/core/class-move-login-url.php:893
+#: admin/modules/core/class-move-login-url.php:898
 msgid ""
 "Change the login URL and prevent access to the wp-login.php page and the wp-admin directory to non-connected "
 "people."
 msgstr ""
 
-#: admin/modules/core/class-move-login-url.php:896
+#: admin/modules/core/class-move-login-url.php:901
 msgid "Login URL"
 msgstr ""
 
-#: admin/modules/core/class-move-login-url.php:915
+#: admin/modules/core/class-move-login-url.php:920
 msgid "Redirection URL"
 msgstr ""
 
-#: admin/modules/core/class-move-login-url.php:938
+#: admin/modules/core/class-move-login-url.php:943
 msgid "403 for not logged in on /wp-admin"
 msgstr ""
 
-#: admin/modules/core/class-move-login-url.php:947
+#: admin/modules/core/class-move-login-url.php:952
 msgid ""
 "Prevent access to ^/wp-admin for not logged in users with a 403 error. This feature allows you to block the "
 "request directly via Apache or Nginx, which saves your server resources. If this feature is enabled the "
@@ -11128,7 +11167,7 @@ msgid "Copy All"
 msgstr ""
 
 #: admin/modules/core/class-nginx-code-snippets.php:117
-#: admin/modules/core/class-register-custom-content-types.php:1901
+#: admin/modules/core/class-register-custom-content-types.php:1906
 #: admin/modules/core/class-temporary-login.php:303 admin/modules/core/class-temporary-login.php:313
 #: admin/modules/core/class-temporary-login.php:324 admin/modules/core/class-temporary-login.php:337
 #: admin/templates/core/file-manager/views/copy.php:31 admin/templates/core/file-manager/views/copyfinish.php:12
@@ -11246,29 +11285,29 @@ msgstr ""
 msgid "Protect Website Headers"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:408
+#: admin/modules/core/class-protect-website-headers.php:415
 msgid "DENY"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:409
+#: admin/modules/core/class-protect-website-headers.php:416
 msgid "SAMEORIGIN"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:410
+#: admin/modules/core/class-protect-website-headers.php:417
 msgid "ALLOW-FROM"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:432
+#: admin/modules/core/class-protect-website-headers.php:439
 msgid ""
 "Add security headers quickly to your site to protect it from threats such as phishing attacks, data theft and "
 "more."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:438
+#: admin/modules/core/class-protect-website-headers.php:445
 msgid "Resolve duplicate site headers"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:444
+#: admin/modules/core/class-protect-website-headers.php:451
 msgid ""
 "When a website loads, the server sends headers (small pieces of information) to the browser that tell it how "
 "to handle the content and security settings of the site. Sometimes, the same header can be sent more than "
@@ -11278,27 +11317,27 @@ msgid ""
 "properly."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:454
+#: admin/modules/core/class-protect-website-headers.php:461
 msgid "Disable (Strict-Transport-Security)."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:462
+#: admin/modules/core/class-protect-website-headers.php:469
 msgid "Disable (Permissions-Policy)."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:470
+#: admin/modules/core/class-protect-website-headers.php:477
 msgid "Disable (X-Content-Type-Options)."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:478
+#: admin/modules/core/class-protect-website-headers.php:485
 msgid "Disable (X-Frame-Options)."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:486
+#: admin/modules/core/class-protect-website-headers.php:493
 msgid "Max-Age"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:492
+#: admin/modules/core/class-protect-website-headers.php:499
 msgid ""
 "It is advisable to set \"max-age\" to a high value, such as a full year (31536000 seconds). This ensures that "
 "browsers continue to store security information for a long period of time, which helps protect users from man-"
@@ -11307,17 +11346,17 @@ msgid ""
 "carefully consider your usage and security needs before setting the value."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:500
+#: admin/modules/core/class-protect-website-headers.php:507
 msgid ""
 "The Max-Age parameter specifies the period of time (in seconds) for which the browser should store the HSTS "
 "information."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:506
+#: admin/modules/core/class-protect-website-headers.php:513
 msgid "Include Subdomains"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:512
+#: admin/modules/core/class-protect-website-headers.php:519
 msgid ""
 "We recommend enabling the \"includeSubDomains\" option in the HSTS header to ensure that all subsections of "
 "your site (subdomains) are only loaded via HTTPS. However, before enabling this flag, it is important to "
@@ -11325,21 +11364,21 @@ msgid ""
 "that there are no compatibility issues with any external services used by your site."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:522
+#: admin/modules/core/class-protect-website-headers.php:529
 msgid "Enable include subdomains"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:525
+#: admin/modules/core/class-protect-website-headers.php:532
 msgid ""
 "The \"includeSubDomains\" flag specifies that the effect of the header should also be applied to subdomains "
 "of the domain."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:531
+#: admin/modules/core/class-protect-website-headers.php:538
 msgid "Preload"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:537
+#: admin/modules/core/class-protect-website-headers.php:544
 msgid ""
 "Enabling \"preload\" further helps prevent any potential man-in-the-middle attacks, thus improving connection "
 "security as far as it concerns HSTS. Please note that even if this flag is enabled, your website still needs "
@@ -11349,19 +11388,19 @@ msgid ""
 "\"includeSubDomains\" is also enabled) are indeed accessible and functional via HTTPS."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:547
+#: admin/modules/core/class-protect-website-headers.php:554
 msgid "Enable preload"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:550
+#: admin/modules/core/class-protect-website-headers.php:557
 msgid "The \"preload\" flag allows the website to be included in the HSTS preload list."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:556
+#: admin/modules/core/class-protect-website-headers.php:563
 msgid "CSP Header Contents"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:562
+#: admin/modules/core/class-protect-website-headers.php:569
 msgid ""
 "The Content Security Policy (CSP) header is a security feature used to prevent various types of attacks on "
 "websites, like cross-site scripting (XSS), clickjacking, and data injection attacks. It does this by "
@@ -11369,17 +11408,17 @@ msgid ""
 "execute."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:570
+#: admin/modules/core/class-protect-website-headers.php:577
 msgid ""
 "HTTP Content-Security-Policy header controls website resources, reducing XSS risk by specifying allowed "
 "server origins and script endpoints."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:576
+#: admin/modules/core/class-protect-website-headers.php:583
 msgid "CSP Report URI"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:582
+#: admin/modules/core/class-protect-website-headers.php:589
 msgid ""
 "The CSP Report URI is a directive within the Content Security Policy (CSP) header that tells the browser "
 "where to send reports when a violation of the CSP occurs. Instead of blocking resources outright, this "
@@ -11387,32 +11426,32 @@ msgid ""
 "violations to a specified URL."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:590
+#: admin/modules/core/class-protect-website-headers.php:597
 msgid "Enter your custom URL (Sentry, URIports, Datadog, and Report URI) for CSP violation reports."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:595
+#: admin/modules/core/class-protect-website-headers.php:602
 msgid "Permissions Policy Contents"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:600
+#: admin/modules/core/class-protect-website-headers.php:607
 msgid ""
 "The HTTP Permissions-Policy header provides a mechanism to allow and deny the use of browser features in a "
 "document or within any <iframe> elements in the document."
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:605
+#: admin/modules/core/class-protect-website-headers.php:612
 msgid "X-Frame-Options"
 msgstr ""
 
-#: admin/modules/core/class-protect-website-headers.php:617
+#: admin/modules/core/class-protect-website-headers.php:624
 msgid ""
 "The X-Frame-Options HTTP response header can be used to indicate whether or not a browser should be allowed "
 "to render a page in a <frame>, <iframe>, <embed> or <object>. Sites can use this to avoid click-jacking "
 "attacks, by ensuring that their content is not embedded into other sites."
 msgstr ""
 
-#: admin/modules/core/class-quick-add-post.php:35 admin/modules/core/class-register-custom-content-types.php:133
+#: admin/modules/core/class-quick-add-post.php:35 admin/modules/core/class-register-custom-content-types.php:134
 #: admin/modules/pro/class-media-replacement.php:355
 msgid "New"
 msgstr ""
@@ -11445,1113 +11484,1113 @@ msgstr ""
 msgid "Redirect Manager"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1652 admin/modules/core/class-redirect-manager.php:2243
+#: admin/modules/core/class-redirect-manager.php:1678 admin/modules/core/class-redirect-manager.php:2269
 msgid "Add Redirect"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1654
+#: admin/modules/core/class-redirect-manager.php:1680
 msgid "Edit Redirect"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1659
+#: admin/modules/core/class-redirect-manager.php:1685
 msgid "Redirects"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1671 admin/modules/core/class-redirect-manager.php:1682
+#: admin/modules/core/class-redirect-manager.php:1697 admin/modules/core/class-redirect-manager.php:1708
 msgid "Import/Export"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1741
+#: admin/modules/core/class-redirect-manager.php:1767
 msgid "301 Moved Permanently"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1742
+#: admin/modules/core/class-redirect-manager.php:1768
 msgid "302 Found"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1743
+#: admin/modules/core/class-redirect-manager.php:1769
 msgid "303 See Other"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1744
+#: admin/modules/core/class-redirect-manager.php:1770
 msgid "304 Not Modified"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1745
+#: admin/modules/core/class-redirect-manager.php:1771
 msgid "307 Temporary Redirect"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1746
+#: admin/modules/core/class-redirect-manager.php:1772
 msgid "308 Permanent Redirect"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1747
+#: admin/modules/core/class-redirect-manager.php:1773
 msgid "400 Bad Request"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1748
+#: admin/modules/core/class-redirect-manager.php:1774
 msgid "401 Unauthorized"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1749
+#: admin/modules/core/class-redirect-manager.php:1775
 msgid "403 Forbidden"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1750
+#: admin/modules/core/class-redirect-manager.php:1776
 msgid "404 Not Found"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1751
+#: admin/modules/core/class-redirect-manager.php:1777
 msgid "410 Gone"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1752
+#: admin/modules/core/class-redirect-manager.php:1778
 msgid "418 I'm a teapot"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1753
+#: admin/modules/core/class-redirect-manager.php:1779
 msgid "451 Unavailable For Legal Reasons"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1754
+#: admin/modules/core/class-redirect-manager.php:1780
 msgid "500 Internal Server Error"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1755
+#: admin/modules/core/class-redirect-manager.php:1781
 msgid "501 Not Implemented"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1756
+#: admin/modules/core/class-redirect-manager.php:1782
 msgid "502 Bad Gateway"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1757
+#: admin/modules/core/class-redirect-manager.php:1783
 msgid "503 Service Unavailable"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1758
+#: admin/modules/core/class-redirect-manager.php:1784
 msgid "504 Gateway Timeout"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1769
+#: admin/modules/core/class-redirect-manager.php:1795
 msgid "WordPress (PHP)"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1770
+#: admin/modules/core/class-redirect-manager.php:1796
 msgid "Apache"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1771
+#: admin/modules/core/class-redirect-manager.php:1797
 msgid "Nginx"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1782
+#: admin/modules/core/class-redirect-manager.php:1808
 msgid "Exact match in any order"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1783
+#: admin/modules/core/class-redirect-manager.php:1809
 msgid "Ignore all parameters"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1784
+#: admin/modules/core/class-redirect-manager.php:1810
 msgid "Ignore & pass parameters to the target"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1907
+#: admin/modules/core/class-redirect-manager.php:1933
 #, php-format
 msgid "Redirect entry %s has warnings:"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1952
+#: admin/modules/core/class-redirect-manager.php:1978
 msgid "Redirect added successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1956
+#: admin/modules/core/class-redirect-manager.php:1982
 msgid "Redirect updated successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1960
+#: admin/modules/core/class-redirect-manager.php:1986
 msgid "Failed to add redirect. Please try again."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1964
+#: admin/modules/core/class-redirect-manager.php:1990
 msgid "Redirect deleted successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1968
+#: admin/modules/core/class-redirect-manager.php:1994
 msgid "Failed to delete redirect. Please try again."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1972
+#: admin/modules/core/class-redirect-manager.php:1998
 msgid "Selected redirects deleted successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1976
+#: admin/modules/core/class-redirect-manager.php:2002
 msgid "Selected redirects enabled successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1980
+#: admin/modules/core/class-redirect-manager.php:2006
 msgid "Selected redirects disabled successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1984
+#: admin/modules/core/class-redirect-manager.php:2010
 msgid "Selected logs deleted successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1988
+#: admin/modules/core/class-redirect-manager.php:2014
 msgid "Bulk action failed. Please try again."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1992
+#: admin/modules/core/class-redirect-manager.php:2018
 msgid "Log deleted successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:1996
+#: admin/modules/core/class-redirect-manager.php:2022
 msgid "Failed to delete log. Please try again."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2000
+#: admin/modules/core/class-redirect-manager.php:2026
 msgid "All logs emptied successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2004
+#: admin/modules/core/class-redirect-manager.php:2030
 msgid "Failed to empty logs. Please try again."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2008
+#: admin/modules/core/class-redirect-manager.php:2034
 msgid "Import completed successfully."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2012
+#: admin/modules/core/class-redirect-manager.php:2038
 msgid "Import failed. Please check the file and try again."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2025
+#: admin/modules/core/class-redirect-manager.php:2051
 msgid "The CSV row has an invalid number of columns."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2026
+#: admin/modules/core/class-redirect-manager.php:2052
 msgid "The source URL is invalid."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2027
+#: admin/modules/core/class-redirect-manager.php:2053
 msgid "The target URL is invalid or uses an unsupported protocol."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2028
+#: admin/modules/core/class-redirect-manager.php:2054
 msgid "The source regular expression is invalid."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2029
+#: admin/modules/core/class-redirect-manager.php:2055
 msgid "The redirect contains characters that are not allowed in server configuration."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2032
+#: admin/modules/core/class-redirect-manager.php:2058
 #, php-format
 msgid "Model changed to %s."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2037
+#: admin/modules/core/class-redirect-manager.php:2063
 #, php-format
 msgid "Query parameters changed to %s."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2042
+#: admin/modules/core/class-redirect-manager.php:2068
 #, php-format
 msgid "Code changed to %s."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2047
+#: admin/modules/core/class-redirect-manager.php:2073
 #, php-format
 msgid "Status changed to %s."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2052
+#: admin/modules/core/class-redirect-manager.php:2078
 #, php-format
 msgid "Logs changed to %s."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2057
+#: admin/modules/core/class-redirect-manager.php:2083
 #, php-format
 msgid "Regex changed to %s."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2145
+#: admin/modules/core/class-redirect-manager.php:2171
 msgid "Source URL"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2148
+#: admin/modules/core/class-redirect-manager.php:2174
 msgid "The relative URL you want to redirect from"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2151
+#: admin/modules/core/class-redirect-manager.php:2177
 #: admin/modules/core/class-search-replace-in-database.php:1609
 msgid "Use regular expressions"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2162
+#: admin/modules/core/class-redirect-manager.php:2188
 msgid "Target URL"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2165
+#: admin/modules/core/class-redirect-manager.php:2191
 msgid "The target URL you want to redirect to"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2171
+#: admin/modules/core/class-redirect-manager.php:2197
 msgid "Codes"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2241
+#: admin/modules/core/class-redirect-manager.php:2267
 msgid "Update Redirect"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2260
+#: admin/modules/core/class-redirect-manager.php:2286
 msgid "Logs are available in the Pro version."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2292
+#: admin/modules/core/class-redirect-manager.php:2318
 msgid "Import/Export is available in the Pro version."
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2307
+#: admin/modules/core/class-redirect-manager.php:2333
 msgid "Import Redirects"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2321
+#: admin/modules/core/class-redirect-manager.php:2347
 msgid "Export Redirects"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2334
+#: admin/modules/core/class-redirect-manager.php:2360
 msgid "Export Template"
 msgstr ""
 
-#: admin/modules/core/class-redirect-manager.php:2339
+#: admin/modules/core/class-redirect-manager.php:2365
 msgid "Download Template"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:128
+#: admin/modules/core/class-register-custom-content-types.php:129
 msgid "Content Types"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:129
-#: admin/modules/core/class-register-custom-content-types.php:182
+#: admin/modules/core/class-register-custom-content-types.php:130
+#: admin/modules/core/class-register-custom-content-types.php:183
 msgid "Content Type"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:131
+#: admin/modules/core/class-register-custom-content-types.php:132
 msgid "Create New"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:137
+#: admin/modules/core/class-register-custom-content-types.php:138
 msgid "No Content Types Found"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:138
+#: admin/modules/core/class-register-custom-content-types.php:139
 msgid "No Content Types Found in Trash"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:184
-#: admin/modules/core/class-register-custom-content-types.php:1725
+#: admin/modules/core/class-register-custom-content-types.php:185
+#: admin/modules/core/class-register-custom-content-types.php:1730
 msgid "Export code"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:196
+#: admin/modules/core/class-register-custom-content-types.php:197
 #: admin/templates/core/register-custom-content-types/edit-post-select-type.php:26
 msgid "Custom Post Type"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:199
+#: admin/modules/core/class-register-custom-content-types.php:200
 #: admin/templates/core/register-custom-content-types/edit-post-select-type.php:37
 msgid "Custom Taxonomy"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:202
+#: admin/modules/core/class-register-custom-content-types.php:203
 #: admin/templates/core/register-custom-content-types/edit-post-select-type.php:48
 msgid "Option Page"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:212
+#: admin/modules/core/class-register-custom-content-types.php:213
 msgid "Published"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:215
+#: admin/modules/core/class-register-custom-content-types.php:216
 msgid "Draft"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:218
+#: admin/modules/core/class-register-custom-content-types.php:219
 msgid "Trashed"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:228
+#: admin/modules/core/class-register-custom-content-types.php:229
 msgid "Export Code (Pro Only)"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:248
+#: admin/modules/core/class-register-custom-content-types.php:249
 msgid "Export Code"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:356
-#: admin/modules/core/class-register-custom-content-types.php:560
+#: admin/modules/core/class-register-custom-content-types.php:357
+#: admin/modules/core/class-register-custom-content-types.php:561
 msgid "Plural Label"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:358
+#: admin/modules/core/class-register-custom-content-types.php:359
 msgid "Movies"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:359
+#: admin/modules/core/class-register-custom-content-types.php:360
 msgid "The plural label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:362
-#: admin/modules/core/class-register-custom-content-types.php:566
+#: admin/modules/core/class-register-custom-content-types.php:363
+#: admin/modules/core/class-register-custom-content-types.php:567
 msgid "Singular Label"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:364
+#: admin/modules/core/class-register-custom-content-types.php:365
 msgid "Movie"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:365
+#: admin/modules/core/class-register-custom-content-types.php:366
 msgid "The singular label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:368
+#: admin/modules/core/class-register-custom-content-types.php:369
 msgid "Post Type Key"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:370
+#: admin/modules/core/class-register-custom-content-types.php:371
 msgid "movie"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:371
+#: admin/modules/core/class-register-custom-content-types.php:372
 msgid "The post type key for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:378
-#: admin/modules/core/class-register-custom-content-types.php:579
+#: admin/modules/core/class-register-custom-content-types.php:379
+#: admin/modules/core/class-register-custom-content-types.php:580
 msgid "This content type is used to..."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:379
+#: admin/modules/core/class-register-custom-content-types.php:380
 msgid "A short description of the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:382
+#: admin/modules/core/class-register-custom-content-types.php:383
 msgid "Menu Name"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:383
+#: admin/modules/core/class-register-custom-content-types.php:384
 msgid "Posts"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:384
+#: admin/modules/core/class-register-custom-content-types.php:385
 msgid "The menu name for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:387
-#: admin/modules/core/class-register-custom-content-types.php:588
+#: admin/modules/core/class-register-custom-content-types.php:388
+#: admin/modules/core/class-register-custom-content-types.php:589
 msgid "All Items"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:388
+#: admin/modules/core/class-register-custom-content-types.php:389
 msgid "All Posts"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:389
+#: admin/modules/core/class-register-custom-content-types.php:390
 msgid "The all items label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:392
-#: admin/modules/core/class-register-custom-content-types.php:593
+#: admin/modules/core/class-register-custom-content-types.php:393
+#: admin/modules/core/class-register-custom-content-types.php:594
 msgid "Edit Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:393
+#: admin/modules/core/class-register-custom-content-types.php:394
 msgid "Edit Post"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:394
+#: admin/modules/core/class-register-custom-content-types.php:395
 msgid "The edit item label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:397
-#: admin/modules/core/class-register-custom-content-types.php:598
+#: admin/modules/core/class-register-custom-content-types.php:398
+#: admin/modules/core/class-register-custom-content-types.php:599
 msgid "View Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:398
+#: admin/modules/core/class-register-custom-content-types.php:399
 msgid "View Post"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:399
+#: admin/modules/core/class-register-custom-content-types.php:400
 msgid "The view item label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:402
-#: admin/modules/core/class-register-custom-content-types.php:608
+#: admin/modules/core/class-register-custom-content-types.php:403
+#: admin/modules/core/class-register-custom-content-types.php:609
 msgid "Add New Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:403
-#: admin/modules/core/class-register-custom-content-types.php:408
+#: admin/modules/core/class-register-custom-content-types.php:404
+#: admin/modules/core/class-register-custom-content-types.php:409
 msgid "Add New Post"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:404
+#: admin/modules/core/class-register-custom-content-types.php:405
 msgid "The add new item label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:409
+#: admin/modules/core/class-register-custom-content-types.php:410
 msgid "The add new label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:412
+#: admin/modules/core/class-register-custom-content-types.php:413
 #: admin/templates/core/file-manager/views/navbar.php:28
 msgid "New Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:413
+#: admin/modules/core/class-register-custom-content-types.php:414
 msgid "New Post"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:414
+#: admin/modules/core/class-register-custom-content-types.php:415
 msgid "The new item label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:417
-#: admin/modules/core/class-register-custom-content-types.php:618
+#: admin/modules/core/class-register-custom-content-types.php:418
+#: admin/modules/core/class-register-custom-content-types.php:619
 msgid "Parent Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:418
+#: admin/modules/core/class-register-custom-content-types.php:419
 msgid "Parent Post"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:419
+#: admin/modules/core/class-register-custom-content-types.php:420
 msgid "The parent item label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:422
-#: admin/modules/core/class-register-custom-content-types.php:628
+#: admin/modules/core/class-register-custom-content-types.php:423
+#: admin/modules/core/class-register-custom-content-types.php:629
 msgid "Search Items"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:423
+#: admin/modules/core/class-register-custom-content-types.php:424
 msgid "Search Posts"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:424
+#: admin/modules/core/class-register-custom-content-types.php:425
 msgid "The search items label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:427
-#: admin/modules/core/class-register-custom-content-types.php:658
+#: admin/modules/core/class-register-custom-content-types.php:428
+#: admin/modules/core/class-register-custom-content-types.php:659
 msgid "Not Found"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:428
+#: admin/modules/core/class-register-custom-content-types.php:429
 msgid "No Posts Found"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:429
+#: admin/modules/core/class-register-custom-content-types.php:430
 msgid "The not found label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:432
+#: admin/modules/core/class-register-custom-content-types.php:433
 msgid "Not Found in Trash"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:433
+#: admin/modules/core/class-register-custom-content-types.php:434
 msgid "No Posts Found in Trash"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:434
+#: admin/modules/core/class-register-custom-content-types.php:435
 msgid "The not found in trash label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:437
+#: admin/modules/core/class-register-custom-content-types.php:438
 msgid "Archives"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:438
+#: admin/modules/core/class-register-custom-content-types.php:439
 msgid "Post Archives"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:439
+#: admin/modules/core/class-register-custom-content-types.php:440
 msgid "The archives label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:442
+#: admin/modules/core/class-register-custom-content-types.php:443
 msgid "Attributes"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:443
+#: admin/modules/core/class-register-custom-content-types.php:444
 msgid "Post Attributes"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:444
+#: admin/modules/core/class-register-custom-content-types.php:445
 msgid "The attributes label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:448
+#: admin/modules/core/class-register-custom-content-types.php:449
 msgid "Post Featured Image"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:449
+#: admin/modules/core/class-register-custom-content-types.php:450
 msgid "The featured image label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:452
+#: admin/modules/core/class-register-custom-content-types.php:453
 msgid "Set Featured Image"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:453
+#: admin/modules/core/class-register-custom-content-types.php:454
 msgid "Set Post Featured Image"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:454
+#: admin/modules/core/class-register-custom-content-types.php:455
 msgid "The set featured image label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:457
+#: admin/modules/core/class-register-custom-content-types.php:458
 msgid "Remove Featured Image"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:458
+#: admin/modules/core/class-register-custom-content-types.php:459
 msgid "Remove Post Featured Image"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:459
+#: admin/modules/core/class-register-custom-content-types.php:460
 msgid "The remove featured image label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:462
+#: admin/modules/core/class-register-custom-content-types.php:463
 msgid "Use Featured Image"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:463
+#: admin/modules/core/class-register-custom-content-types.php:464
 msgid "Use Post Featured Image"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:464
+#: admin/modules/core/class-register-custom-content-types.php:465
 msgid "The use featured image label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:467
+#: admin/modules/core/class-register-custom-content-types.php:468
 msgid "Insert into Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:468
+#: admin/modules/core/class-register-custom-content-types.php:469
 msgid "Insert into Post"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:469
+#: admin/modules/core/class-register-custom-content-types.php:470
 msgid "The insert into item label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:472
+#: admin/modules/core/class-register-custom-content-types.php:473
 msgid "Uploaded to this Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:473
+#: admin/modules/core/class-register-custom-content-types.php:474
 msgid "Uploaded to this Post"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:474
+#: admin/modules/core/class-register-custom-content-types.php:475
 msgid "The uploaded to this item label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:477
+#: admin/modules/core/class-register-custom-content-types.php:478
 msgid "Filter Items List"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:478
+#: admin/modules/core/class-register-custom-content-types.php:479
 msgid "Filter Posts List"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:479
+#: admin/modules/core/class-register-custom-content-types.php:480
 msgid "The filter items list label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:482
+#: admin/modules/core/class-register-custom-content-types.php:483
 msgid "Filter by Date"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:483
+#: admin/modules/core/class-register-custom-content-types.php:484
 msgid "Filter Posts by Date"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:484
+#: admin/modules/core/class-register-custom-content-types.php:485
 msgid "The filter by date label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:487
-#: admin/modules/core/class-register-custom-content-types.php:693
+#: admin/modules/core/class-register-custom-content-types.php:488
+#: admin/modules/core/class-register-custom-content-types.php:694
 msgid "Items List Navigation"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:488
+#: admin/modules/core/class-register-custom-content-types.php:489
 msgid "Posts List Navigation"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:489
+#: admin/modules/core/class-register-custom-content-types.php:490
 msgid "The items list navigation label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:492
-#: admin/modules/core/class-register-custom-content-types.php:698
+#: admin/modules/core/class-register-custom-content-types.php:493
+#: admin/modules/core/class-register-custom-content-types.php:699
 msgid "Items List"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:493
+#: admin/modules/core/class-register-custom-content-types.php:494
 msgid "Posts List"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:494
+#: admin/modules/core/class-register-custom-content-types.php:495
 msgid "The items list label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:497
+#: admin/modules/core/class-register-custom-content-types.php:498
 msgid "Item Published"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:498
+#: admin/modules/core/class-register-custom-content-types.php:499
 msgid "Post Published"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:499
+#: admin/modules/core/class-register-custom-content-types.php:500
 msgid "The item published label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:502
+#: admin/modules/core/class-register-custom-content-types.php:503
 msgid "Item Published Privately"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:503
+#: admin/modules/core/class-register-custom-content-types.php:504
 msgid "Post Published Privately"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:504
+#: admin/modules/core/class-register-custom-content-types.php:505
 msgid "The item published privately label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:507
+#: admin/modules/core/class-register-custom-content-types.php:508
 msgid "Item Reverted to Draft"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:508
+#: admin/modules/core/class-register-custom-content-types.php:509
 msgid "Post Reverted to Draft"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:509
+#: admin/modules/core/class-register-custom-content-types.php:510
 msgid "The item reverted to draft label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:512
+#: admin/modules/core/class-register-custom-content-types.php:513
 msgid "Item Scheduled"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:513
+#: admin/modules/core/class-register-custom-content-types.php:514
 msgid "Post Scheduled"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:514
+#: admin/modules/core/class-register-custom-content-types.php:515
 msgid "The item scheduled label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:517
+#: admin/modules/core/class-register-custom-content-types.php:518
 msgid "Item Updated"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:518
+#: admin/modules/core/class-register-custom-content-types.php:519
 msgid "Post Updated"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:519
+#: admin/modules/core/class-register-custom-content-types.php:520
 msgid "The item updated label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:522
-#: admin/modules/core/class-register-custom-content-types.php:708
+#: admin/modules/core/class-register-custom-content-types.php:523
+#: admin/modules/core/class-register-custom-content-types.php:709
 msgid "Item Link"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:523
+#: admin/modules/core/class-register-custom-content-types.php:524
 msgid "Post Link"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:524
+#: admin/modules/core/class-register-custom-content-types.php:525
 msgid "The item link label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:527
-#: admin/modules/core/class-register-custom-content-types.php:713
+#: admin/modules/core/class-register-custom-content-types.php:528
+#: admin/modules/core/class-register-custom-content-types.php:714
 msgid "Item Link Description"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:528
+#: admin/modules/core/class-register-custom-content-types.php:529
 msgid "Post Link Description"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:529
+#: admin/modules/core/class-register-custom-content-types.php:530
 msgid "The item link description label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:532
+#: admin/modules/core/class-register-custom-content-types.php:533
 msgid "Enter Title Here"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:533
+#: admin/modules/core/class-register-custom-content-types.php:534
 msgid "Enter Post Title Here"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:534
+#: admin/modules/core/class-register-custom-content-types.php:535
 msgid "The enter title here label for the custom post type."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:562
+#: admin/modules/core/class-register-custom-content-types.php:563
 msgid "Genres"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:563
+#: admin/modules/core/class-register-custom-content-types.php:564
 msgid "The plural label for the taxonomy."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:568
+#: admin/modules/core/class-register-custom-content-types.php:569
 msgid "Genre"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:569
+#: admin/modules/core/class-register-custom-content-types.php:570
 msgid "The singular label for the taxonomy."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:572
+#: admin/modules/core/class-register-custom-content-types.php:573
 msgid "Taxonomy Key"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:574
+#: admin/modules/core/class-register-custom-content-types.php:575
 msgid "genre"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:575
+#: admin/modules/core/class-register-custom-content-types.php:576
 msgid "The post type key for the taxonomy."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:580
+#: admin/modules/core/class-register-custom-content-types.php:581
 msgid "A short description of the taxonomy."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:583
+#: admin/modules/core/class-register-custom-content-types.php:584
 msgid "Menu Label"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:585
+#: admin/modules/core/class-register-custom-content-types.php:586
 msgid "Assigns the menu name text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:589
+#: admin/modules/core/class-register-custom-content-types.php:590
 msgid "All Tags"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:590
+#: admin/modules/core/class-register-custom-content-types.php:591
 msgid "Assigns the all items text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:594
+#: admin/modules/core/class-register-custom-content-types.php:595
 msgid "Edit Tag"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:595
+#: admin/modules/core/class-register-custom-content-types.php:596
 msgid "At the top of the editor screen when editing a term."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:599
+#: admin/modules/core/class-register-custom-content-types.php:600
 msgid "View Tag"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:600
+#: admin/modules/core/class-register-custom-content-types.php:601
 msgid "In the admin bar to view term during editing."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:603
+#: admin/modules/core/class-register-custom-content-types.php:604
 msgid "Update Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:604
+#: admin/modules/core/class-register-custom-content-types.php:605
 msgid "Update Tag"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:605
+#: admin/modules/core/class-register-custom-content-types.php:606
 msgid "Assigns the update item text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:609
+#: admin/modules/core/class-register-custom-content-types.php:610
 msgid "Add New Tag"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:610
+#: admin/modules/core/class-register-custom-content-types.php:611
 msgid "Assigns the add new item text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:613
+#: admin/modules/core/class-register-custom-content-types.php:614
 msgid "New Item Name"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:614
+#: admin/modules/core/class-register-custom-content-types.php:615
 msgid "New Tag Name"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:615
+#: admin/modules/core/class-register-custom-content-types.php:616
 msgid "Assigns the new item name text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:619
+#: admin/modules/core/class-register-custom-content-types.php:620
 msgid "Parent Category"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:620
+#: admin/modules/core/class-register-custom-content-types.php:621
 msgid "Assigns the parent item text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:623
+#: admin/modules/core/class-register-custom-content-types.php:624
 msgid "Parent Item With Colon"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:624
+#: admin/modules/core/class-register-custom-content-types.php:625
 msgid "Parent Category:"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:625
+#: admin/modules/core/class-register-custom-content-types.php:626
 msgid "Assigns the parent item with colon text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:629
+#: admin/modules/core/class-register-custom-content-types.php:630
 msgid "Search Tags"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:630
+#: admin/modules/core/class-register-custom-content-types.php:631
 msgid "Assigns the search items text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:633
+#: admin/modules/core/class-register-custom-content-types.php:634
 msgid "Popular Items"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:634
+#: admin/modules/core/class-register-custom-content-types.php:635
 msgid "Popular Tags"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:635
+#: admin/modules/core/class-register-custom-content-types.php:636
 msgid "Assigns the popular items text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:638
+#: admin/modules/core/class-register-custom-content-types.php:639
 msgid "Separate Items With Commas"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:639
+#: admin/modules/core/class-register-custom-content-types.php:640
 msgid "Separate tags with commas"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:640
+#: admin/modules/core/class-register-custom-content-types.php:641
 msgid "Assigns the separate items with commas text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:643
+#: admin/modules/core/class-register-custom-content-types.php:644
 msgid "Add Or Remove Items"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:644
+#: admin/modules/core/class-register-custom-content-types.php:645
 msgid "Add or remove tags"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:645
+#: admin/modules/core/class-register-custom-content-types.php:646
 msgid "Assigns the add or remove items text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:648
+#: admin/modules/core/class-register-custom-content-types.php:649
 msgid "Choose From Most Used"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:649
+#: admin/modules/core/class-register-custom-content-types.php:650
 msgid "Choose from the most used tags"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:650
+#: admin/modules/core/class-register-custom-content-types.php:651
 msgid "Assigns the choose from most used text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:653
 #: admin/modules/core/class-register-custom-content-types.php:654
+#: admin/modules/core/class-register-custom-content-types.php:655
 msgid "Most Used"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:655
+#: admin/modules/core/class-register-custom-content-types.php:656
 msgid "Assigns the most used text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:659
+#: admin/modules/core/class-register-custom-content-types.php:660
 msgid "No tags found"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:660
+#: admin/modules/core/class-register-custom-content-types.php:661
 msgid "Assigns the not found text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:663
+#: admin/modules/core/class-register-custom-content-types.php:664
 msgid "No Terms"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:664
+#: admin/modules/core/class-register-custom-content-types.php:665
 msgid "No tags"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:665
+#: admin/modules/core/class-register-custom-content-types.php:666
 msgid "Assigns the no terms text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:668
+#: admin/modules/core/class-register-custom-content-types.php:669
 msgid "Name Field Description"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:669
 #: admin/modules/core/class-register-custom-content-types.php:670
+#: admin/modules/core/class-register-custom-content-types.php:671
 msgid "The name is how it appears on your site"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:673
+#: admin/modules/core/class-register-custom-content-types.php:674
 msgid "Slug Field Description"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:674
+#: admin/modules/core/class-register-custom-content-types.php:675
 msgid ""
 "The &quot;slug&quot; is the URL-friendly version of the name. It is usually all lower case and contains only "
 "letters, numbers, and hyphens."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:675
+#: admin/modules/core/class-register-custom-content-types.php:676
 msgid "Describes the Slug field on the Edit Tags screen."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:678
+#: admin/modules/core/class-register-custom-content-types.php:679
 msgid "Parent Field Description"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:679
+#: admin/modules/core/class-register-custom-content-types.php:680
 msgid ""
 "Assign a parent term to create a hierarchy. The term Jazz, for example, would be the parent of Bebop and Big "
 "Band"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:680
+#: admin/modules/core/class-register-custom-content-types.php:681
 msgid "Describes the Parent field on the Edit Tags screen."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:683
+#: admin/modules/core/class-register-custom-content-types.php:684
 msgid "Description Field Description"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:684
+#: admin/modules/core/class-register-custom-content-types.php:685
 msgid "The description is not prominent by default; however, some themes may show it."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:685
+#: admin/modules/core/class-register-custom-content-types.php:686
 msgid "Describes the Description field on the Edit Tags screen."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:688
+#: admin/modules/core/class-register-custom-content-types.php:689
 msgid "Filter By Item"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:689
+#: admin/modules/core/class-register-custom-content-types.php:690
 msgid "Filter by category"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:690
+#: admin/modules/core/class-register-custom-content-types.php:691
 msgid "Assigns the filter by item text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:694
+#: admin/modules/core/class-register-custom-content-types.php:695
 msgid "Tags list navigation"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:695
+#: admin/modules/core/class-register-custom-content-types.php:696
 msgid "Assigns the items list navigation text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:699
+#: admin/modules/core/class-register-custom-content-types.php:700
 msgid "Tags list"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:700
+#: admin/modules/core/class-register-custom-content-types.php:701
 msgid "Assigns the items list text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:703
+#: admin/modules/core/class-register-custom-content-types.php:704
 msgid "Back To Items"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:704
+#: admin/modules/core/class-register-custom-content-types.php:705
 msgid "← Go to tags"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:705
+#: admin/modules/core/class-register-custom-content-types.php:706
 msgid "Assigns the back to items text."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:709
+#: admin/modules/core/class-register-custom-content-types.php:710
 msgid "Tag Link"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:710
+#: admin/modules/core/class-register-custom-content-types.php:711
 msgid "Assigns a title for navigation link block variation used in the block editor."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:714
+#: admin/modules/core/class-register-custom-content-types.php:715
 msgid "Describes a navigation link block variation used in the block editor."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1009
+#: admin/modules/core/class-register-custom-content-types.php:1014
 #: admin/modules/pro/class-custom-login-design.php:4199
 msgid "Title"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1010
+#: admin/modules/core/class-register-custom-content-types.php:1015
 msgid "Editor"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1012
+#: admin/modules/core/class-register-custom-content-types.php:1017
 msgid "Thumbnail"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1015
+#: admin/modules/core/class-register-custom-content-types.php:1020
 msgid "Revisions"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1016
+#: admin/modules/core/class-register-custom-content-types.php:1021
 msgid "Page Attributes"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1017
+#: admin/modules/core/class-register-custom-content-types.php:1022
 msgid "Custom Fields"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1523
+#: admin/modules/core/class-register-custom-content-types.php:1528
 msgid "Upgrade to Pro to use this feature."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1532
+#: admin/modules/core/class-register-custom-content-types.php:1537
 msgid "Invalid request. Please try again."
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1728
+#: admin/modules/core/class-register-custom-content-types.php:1733
 msgid "Pro only"
 msgstr ""
 
-#: admin/modules/core/class-register-custom-content-types.php:1773
-#: admin/modules/core/class-register-custom-content-types.php:1774
-#: admin/modules/core/class-register-custom-content-types.php:1839
+#: admin/modules/core/class-register-custom-content-types.php:1778
+#: admin/modules/core/class-register-custom-content-types.php:1779
+#: admin/modules/core/class-register-custom-content-types.php:1844
 msgid "Register Custom Content Types Export"
 msgstr ""
 
@@ -13677,46 +13716,46 @@ msgstr ""
 msgid "410 Manager"
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:487
+#: admin/modules/pro/class-410-manager.php:491
 msgid "Enter valid 410 Manager settings."
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:492
+#: admin/modules/pro/class-410-manager.php:496
 msgid "Select a valid exclusion setting."
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:501
+#: admin/modules/pro/class-410-manager.php:505
 msgid "Enter one valid local URL per line."
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:506
+#: admin/modules/pro/class-410-manager.php:510
 msgid "The site URL could not be verified."
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:526
+#: admin/modules/pro/class-410-manager.php:530
 msgid ""
 "Enter one valid local URL per line. The site homepage, query strings, and fragments cannot be marked as gone."
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:590
+#: admin/modules/pro/class-410-manager.php:594
 msgid ""
 "Managing HTTP 410 statuses on your site. The 410 status indicates that the requested resource has been "
 "permanently deleted and that this deletion is intentional and final."
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:594
+#: admin/modules/pro/class-410-manager.php:598
 msgid "Add URLs"
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:599
+#: admin/modules/pro/class-410-manager.php:603
 msgid "Enter the URLs you want to mark as 410 in the textarea, one URL per line."
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:604
+#: admin/modules/pro/class-410-manager.php:608
 msgid "Exclude URLs from XML Sitemap"
 msgstr ""
 
-#: admin/modules/pro/class-410-manager.php:615
+#: admin/modules/pro/class-410-manager.php:619
 msgid "Exclude URLs from RSS feed"
 msgstr ""
 
@@ -14060,36 +14099,44 @@ msgstr ""
 msgid "Change Database Prefix"
 msgstr ""
 
-#: admin/modules/pro/class-change-database-prefix.php:116
+#: admin/modules/pro/class-change-database-prefix.php:117
 #, php-format
 msgid "%s is not a valid prefix."
 msgstr ""
 
-#: admin/modules/pro/class-change-database-prefix.php:124
+#: admin/modules/pro/class-change-database-prefix.php:125
 msgid "No database tables found."
 msgstr ""
 
-#: admin/modules/pro/class-change-database-prefix.php:130
-msgid "Failed to rename tables."
+#: admin/modules/pro/class-change-database-prefix.php:132
+msgid "Choose a different prefix. Multisite prefix changes are not supported."
 msgstr ""
 
-#: admin/modules/pro/class-change-database-prefix.php:139
-msgid "Failed to change the prefix in wp-config.php."
+#: admin/modules/pro/class-change-database-prefix.php:137
+msgid "The configuration prefix cannot be safely edited. No database changes were made."
 msgstr ""
 
-#: admin/modules/pro/class-change-database-prefix.php:253
+#: admin/modules/pro/class-change-database-prefix.php:188
+msgid "Prefix migration failed and manual database/configuration recovery is required. Do not retry blindly."
+msgstr ""
+
+#: admin/modules/pro/class-change-database-prefix.php:189
+msgid "Prefix migration failed. Completed database changes were reversed; the migration was not successful."
+msgstr ""
+
+#: admin/modules/pro/class-change-database-prefix.php:263
 msgid "Quickly change your WordPress database prefix to save time and enhance security."
 msgstr ""
 
-#: admin/modules/pro/class-change-database-prefix.php:262
+#: admin/modules/pro/class-change-database-prefix.php:272
 msgid "Existing Prefix"
 msgstr ""
 
-#: admin/modules/pro/class-change-database-prefix.php:273
+#: admin/modules/pro/class-change-database-prefix.php:283
 msgid "New Prefix"
 msgstr ""
 
-#: admin/modules/pro/class-change-database-prefix.php:280
+#: admin/modules/pro/class-change-database-prefix.php:290
 msgid "Allowed characters: all Latin alphanumeric characters and the underscore (_)."
 msgstr ""
 
@@ -14933,73 +14980,78 @@ msgstr ""
 msgid "Include in Debug Session"
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:136
+#: admin/modules/pro/class-disallow-countries-ip.php:137
 msgid "Disallow countries IP"
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:395
+#: admin/modules/pro/class-disallow-countries-ip.php:399
 msgid "Select countries"
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:396
+#: admin/modules/pro/class-disallow-countries-ip.php:400
 msgid "No result found"
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:625
+#: admin/modules/pro/class-disallow-countries-ip.php:629
 msgid "Forbidden Access"
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:626
+#: admin/modules/pro/class-disallow-countries-ip.php:630
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:677
+#: admin/modules/pro/class-disallow-countries-ip.php:681
 msgid "Include/Exclude countries."
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:684
+#: admin/modules/pro/class-disallow-countries-ip.php:688
 #, php-format
 msgid "We are having trouble using the current GeoIP database file. We will try to download it again in %s."
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:695
+#: admin/modules/pro/class-disallow-countries-ip.php:699
 msgid "Countries"
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:711
+#: admin/modules/pro/class-disallow-countries-ip.php:715
 msgid "IP Access Control"
 msgstr ""
 
-#: admin/modules/pro/class-disallow-countries-ip.php:723
+#: admin/modules/pro/class-disallow-countries-ip.php:727
 msgid ""
 "If the toggle is disabled, the IPs listed above will not be able to access your site. Conversely, if the "
 "toggle is enabled, only the IPs listed above will have access to your site."
 msgstr ""
 
-#: admin/modules/pro/class-download-medias-as-zip.php:94 admin/modules/pro/class-download-medias-as-zip.php:121
-#: admin/modules/pro/class-plugin-download.php:45 admin/modules/pro/class-plugin-download.php:100
+#: admin/modules/pro/class-download-medias-as-zip.php:95 admin/modules/pro/class-download-medias-as-zip.php:122
+#: admin/modules/pro/class-plugin-download.php:46 admin/modules/pro/class-plugin-download.php:105
 msgid "Download ZIP"
 msgstr ""
 
-#: admin/modules/pro/class-download-medias-as-zip.php:150 admin/modules/pro/class-download-medias-as-zip.php:196
-#: admin/modules/pro/class-download-medias-as-zip.php:271
+#: admin/modules/pro/class-download-medias-as-zip.php:151 admin/modules/pro/class-download-medias-as-zip.php:197
+#: admin/modules/pro/class-download-medias-as-zip.php:280
 msgid "Could not create ZIP file."
 msgstr ""
 
-#: admin/modules/pro/class-download-medias-as-zip.php:183 admin/modules/pro/class-download-medias-as-zip.php:289
+#: admin/modules/pro/class-download-medias-as-zip.php:184 admin/modules/pro/class-download-medias-as-zip.php:298
 msgid "No valid files found to include in ZIP."
 msgstr ""
 
-#: admin/modules/pro/class-download-medias-as-zip.php:228
+#: admin/modules/pro/class-download-medias-as-zip.php:229
 msgid "No valid file."
 msgstr ""
 
-#: admin/modules/pro/class-download-medias-as-zip.php:232
+#: admin/modules/pro/class-download-medias-as-zip.php:233
 msgid "Invalid file path."
 msgstr ""
 
-#: admin/modules/pro/class-download-medias-as-zip.php:240
+#: admin/modules/pro/class-download-medias-as-zip.php:241
 msgid "File not found."
+msgstr ""
+
+#: admin/modules/pro/class-download-medias-as-zip.php:256 admin/modules/pro/class-plugin-download.php:65
+#: admin/modules/pro/class-plugin-download.php:122
+msgid "Unable to prepare private download storage."
 msgstr ""
 
 #: admin/modules/pro/class-force-send-all-email-to.php:38
@@ -15493,31 +15545,31 @@ msgstr ""
 msgid "Media Trash"
 msgstr ""
 
-#: admin/modules/pro/class-media-trash.php:358
+#: admin/modules/pro/class-media-trash.php:353
 msgid "Enter a whole number of days between 1 and 365."
 msgstr ""
 
-#: admin/modules/pro/class-media-trash.php:430
+#: admin/modules/pro/class-media-trash.php:425
 msgid "Manage and restore deleted media items from the trash."
 msgstr ""
 
-#: admin/modules/pro/class-media-trash.php:436
+#: admin/modules/pro/class-media-trash.php:431
 msgid ""
 "Media Trash requires the global WordPress media trash feature, Make sure wp-config.php is writable, then "
 "disable and enable this module again."
 msgstr ""
 
-#: admin/modules/pro/class-media-trash.php:443
+#: admin/modules/pro/class-media-trash.php:438
 msgid ""
 "Media Trash requires the global WordPress trash feature. Set EMPTY_TRASH_DAYS to a value greater than zero in "
 "wp-config.php."
 msgstr ""
 
-#: admin/modules/pro/class-media-trash.php:451
+#: admin/modules/pro/class-media-trash.php:446
 msgid "Media retention"
 msgstr ""
 
-#: admin/modules/pro/class-media-trash.php:458
+#: admin/modules/pro/class-media-trash.php:453
 msgid "Permanently delete trashed media after this many days."
 msgstr ""
 
@@ -15681,11 +15733,11 @@ msgstr ""
 msgid "Granted"
 msgstr ""
 
-#: admin/modules/pro/class-plugin-download.php:56
+#: admin/modules/pro/class-plugin-download.php:57
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: admin/modules/pro/class-plugin-download.php:68
+#: admin/modules/pro/class-plugin-download.php:73
 msgid "Invalid plugin file."
 msgstr ""
 
@@ -15879,17 +15931,17 @@ msgstr ""
 msgid "Updates Logs"
 msgstr ""
 
-#: admin/modules/pro/class-update-logs.php:131
+#: admin/modules/pro/class-update-logs.php:138
 msgid ""
 "This page allows you to see the logs of updates, activations, deactivations of plugins and themes, as well as "
 "WordPress core updates."
 msgstr ""
 
-#: admin/modules/pro/class-update-logs.php:138 admin/modules/pro/class-update-logs.php:143
+#: admin/modules/pro/class-update-logs.php:145 admin/modules/pro/class-update-logs.php:150
 msgid "Select a file"
 msgstr ""
 
-#: admin/modules/pro/class-update-logs.php:153
+#: admin/modules/pro/class-update-logs.php:160
 msgid "content"
 msgstr ""
 
@@ -17741,79 +17793,87 @@ msgstr ""
 msgid "➔ More info"
 msgstr ""
 
-#: includes/global-functions.php:493
+#: includes/global-functions.php:468
+#, php-format
+msgid ""
+"WPMasterToolkit could not prepare protection files for: %s. Protection-dependent operations are blocked. "
+"Check directory permissions and existing .htaccess or index.html files. Existing configuration has not been "
+"overwritten."
+msgstr ""
+
+#: includes/global-functions.php:613
 msgid "English"
 msgstr ""
 
-#: includes/global-functions.php:498
+#: includes/global-functions.php:618
 msgid "French"
 msgstr ""
 
-#: includes/global-functions.php:503
+#: includes/global-functions.php:623
 msgid "Spanish"
 msgstr ""
 
-#: includes/global-functions.php:508
+#: includes/global-functions.php:628
 msgid "German"
 msgstr ""
 
-#: includes/global-functions.php:513
+#: includes/global-functions.php:633
 msgid "Italian"
 msgstr ""
 
-#: includes/global-functions.php:518
+#: includes/global-functions.php:638
 msgid "Portuguese"
 msgstr ""
 
-#: includes/global-functions.php:523
+#: includes/global-functions.php:643
 msgid "Dutch"
 msgstr ""
 
-#: includes/global-functions.php:528
+#: includes/global-functions.php:648
 msgid "Russian"
 msgstr ""
 
-#: includes/global-functions.php:533
+#: includes/global-functions.php:653
 msgid "Japanese"
 msgstr ""
 
-#: includes/global-functions.php:538
+#: includes/global-functions.php:658
 msgid "Chinese"
 msgstr ""
 
-#: includes/global-functions.php:543
+#: includes/global-functions.php:663
 msgid "Arabic"
 msgstr ""
 
-#: includes/global-functions.php:548
+#: includes/global-functions.php:668
 msgid "Korean"
 msgstr ""
 
-#: includes/global-functions.php:553
+#: includes/global-functions.php:673
 msgid "Hindi"
 msgstr ""
 
-#: includes/global-functions.php:558
+#: includes/global-functions.php:678
 msgid "Turkish"
 msgstr ""
 
-#: includes/global-functions.php:563
+#: includes/global-functions.php:683
 msgid "Swedish"
 msgstr ""
 
-#: includes/global-functions.php:568
+#: includes/global-functions.php:688
 msgid "Polish"
 msgstr ""
 
-#: includes/global-functions.php:573
+#: includes/global-functions.php:693
 msgid "Czech"
 msgstr ""
 
-#: includes/global-functions.php:578
+#: includes/global-functions.php:698
 msgid "Greek"
 msgstr ""
 
-#: includes/global-functions.php:583
+#: includes/global-functions.php:703
 msgid "Hebrew"
 msgstr ""
 

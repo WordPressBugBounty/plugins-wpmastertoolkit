@@ -148,13 +148,17 @@ class WPMastertoolkit_Media_Encoder {
 		if ( wp_verify_nonce( $nonce, $this->nonce_action ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             $new_settings = $this->sanitize_settings( wp_unslash( $_POST[ $this->option_id ] ?? array() ) );
-            $this->save_settings( $new_settings );
-
-			if ( 'rewrite' == $new_settings['display_mode']['value'] ) {
-				$this->add_to_htaccess();
-			} else {
-				$this->remove_from_htaccess();
+			$this->settings = $new_settings;
+			try {
+				if ( 'rewrite' === $new_settings['display_mode']['value'] ) {
+					$this->add_to_htaccess( $new_settings );
+				} else {
+					$this->remove_from_htaccess();
+				}
+			} catch ( RuntimeException $error ) {
+				wp_die( esc_html( $error->getMessage() ) );
 			}
+			$this->save_settings( $new_settings );
 
             wp_safe_redirect( sanitize_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) );
 			exit;
@@ -1261,18 +1265,19 @@ class WPMastertoolkit_Media_Encoder {
 	 * Add the module to htaccess file
 	 * 
 	 * @since   1.13.0
+	 * @param array|null $settings Optional unsaved settings.
 	 */
-	private function add_to_htaccess() {
+	private function add_to_htaccess( $settings = null ) {
 		global $is_apache;
 
         if ( $is_apache ) {
-			$this->settings         = $this->get_settings();
+			$this->settings         = null === $settings ? $this->get_settings() : $settings;
 			$this->default_settings = $this->get_default_settings();
 			$display_mode           = $this->settings['display_mode']['value'] ?? $this->default_settings['display_mode']['value'];
 
 			if ( $display_mode == 'rewrite' ) {
 				require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-				WPMastertoolkit_Htaccess::add( $this->get_raw_content_htaccess(), self::MODULE_ID );
+				WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( $this->get_raw_content_htaccess(), self::MODULE_ID ) );
 			}
         }
 	}
@@ -1287,7 +1292,7 @@ class WPMastertoolkit_Media_Encoder {
 
         if ( $is_apache ) {
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            WPMastertoolkit_Htaccess::remove( self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID ) );
         }
 	}
 

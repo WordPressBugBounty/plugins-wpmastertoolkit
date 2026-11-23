@@ -24,7 +24,9 @@ class WPMastertoolkit_Disallow_WP_File_Edit {
      */
     public static function activate(){
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
-        if( !defined('DISALLOW_FILE_EDIT') )    WPMastertoolkit_WP_Config::replace_or_add_constant('DISALLOW_FILE_EDIT', true );
+		if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
+			WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( array( 'DISALLOW_FILE_EDIT' => true ) ) );
+		}
     }
     
     /**
@@ -34,7 +36,7 @@ class WPMastertoolkit_Disallow_WP_File_Edit {
      */
     public static function deactivate(){
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
-        WPMastertoolkit_WP_Config::remove_constant('DISALLOW_FILE_EDIT');
+		WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( array(), array( 'DISALLOW_FILE_EDIT' ) ) );
     }
 
     /**

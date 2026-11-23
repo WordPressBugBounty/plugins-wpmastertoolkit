@@ -172,6 +172,15 @@ class WPMastertoolkit_Redirect_Manager {
 
 		if ( ! empty( $id ) ) {
 			$redirect_data['id'] = $id;
+			try {
+				if ( '1' === $model && '1' === $status ) {
+					$this->add_to_htaccess( $redirect_data );
+				} else {
+					$this->remove_from_htaccess( $id );
+				}
+			} catch ( RuntimeException $error ) {
+				wp_die( esc_html( $error->getMessage() ) );
+			}
 			$result = $this->update_redirect( $redirect_data );
 			if ( $result ) {
 				$redirect = array(
@@ -185,24 +194,19 @@ class WPMastertoolkit_Redirect_Manager {
 			$result = $this->insert_redirect( $redirect_data );
 			$redirect_data['id'] = $result;
 			if ( $result ) {
+				try {
+					if ( '1' === $model && '1' === $status ) {
+						$this->add_to_htaccess( $redirect_data );
+					}
+				} catch ( RuntimeException $error ) {
+					$this->delete_redirects( array( $result ) );
+					wp_die( esc_html( $error->getMessage() ) );
+				}
 				$redirect = array(
 					'page'                    => $this->menu_slug,
 					'wpmastertoolkit_view'    => 'add_redirect',
 					'wpmastertoolkit_message' => 'redirect_added',
 				);
-			}
-		}
-
-		if ( '1' === $model ) {
-			$this->add_to_htaccess( $redirect_data );
-
-			if (  '0' === $status ) {
-				$this->remove_from_htaccess( $id );
-			}
-
-		} else {
-			if ( ! empty( $id ) ) {
-				$this->remove_from_htaccess( $id );
 			}
 		}
 
@@ -685,7 +689,14 @@ class WPMastertoolkit_Redirect_Manager {
 			}
 
 			if ( $result && '1' === $redirect_data['model'] && '1' === $redirect_data['status'] ) {
-				$this->add_to_htaccess( $redirect_data );
+				try {
+					$this->add_to_htaccess( $redirect_data );
+				} catch ( RuntimeException $error ) {
+					$this->delete_redirects( array( $result ) );
+					// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close the existing CSV stream on failure.
+					fclose( $handle );
+					wp_die( esc_html( $error->getMessage() ) );
+				}
 			}
 		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
@@ -801,10 +812,13 @@ class WPMastertoolkit_Redirect_Manager {
 			'wpmastertoolkit_message' => 'redirect_delete_failed',
 		);
 
+		try {
+			$this->remove_from_htaccess( $id );
+		} catch ( RuntimeException $error ) {
+			wp_die( esc_html( $error->getMessage() ) );
+		}
 		$result = $this->delete_redirects( array( $id ) );
 		if ( $result ) {
-
-			$this->remove_from_htaccess( $id );
 
 			$redirect = array(
 				'page'                    => $this->menu_slug,
@@ -857,11 +871,15 @@ class WPMastertoolkit_Redirect_Manager {
 		switch ( $action ) {
 			case 'bulk_redirects_delete':
 
-				$result = $this->delete_redirects( $ids );
-				if ( $result ) {
+				try {
 					foreach ( $ids as $id ) {
 						$this->remove_from_htaccess( $id );
 					}
+				} catch ( RuntimeException $error ) {
+					wp_die( esc_html( $error->getMessage() ) );
+				}
+				$result = $this->delete_redirects( $ids );
+				if ( $result ) {
 
 					$message = 'bulk_redirects_deleted';
 				}
@@ -879,7 +897,11 @@ class WPMastertoolkit_Redirect_Manager {
 					$model         = $redirect_data['model'] ?? '0';
 
 					if ( '1' === $model ) {
-						$this->add_to_htaccess( $redirect_data );
+						try {
+							$this->add_to_htaccess( $redirect_data );
+						} catch ( RuntimeException $error ) {
+							wp_die( esc_html( $error->getMessage() ) );
+						}
 					}
 				}
 
@@ -896,8 +918,12 @@ class WPMastertoolkit_Redirect_Manager {
 			break;
 			case 'bulk_redirects_disable':
 
-				foreach ( $ids as $id ) {
-					$this->remove_from_htaccess( $id );
+				try {
+					foreach ( $ids as $id ) {
+						$this->remove_from_htaccess( $id );
+					}
+				} catch ( RuntimeException $error ) {
+					wp_die( esc_html( $error->getMessage() ) );
 				}
 
 				$result = $this->update_redirects_status( $ids, '0' );
@@ -1422,7 +1448,7 @@ class WPMastertoolkit_Redirect_Manager {
 			}
 
 			require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-			WPMastertoolkit_Htaccess::add( $this->get_raw_content_htaccess( $redirect_data ), self::MODULE_ID . '-' . $redirect_id );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( $this->get_raw_content_htaccess( $redirect_data ), self::MODULE_ID . '-' . $redirect_id ) );
 		}
 	}
 
@@ -1436,7 +1462,7 @@ class WPMastertoolkit_Redirect_Manager {
 
 		if ( $is_apache ) {
 			require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-			WPMastertoolkit_Htaccess::remove( self::MODULE_ID . '-' . $redirect_id );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID . '-' . $redirect_id ) );
 		}
 	}
 

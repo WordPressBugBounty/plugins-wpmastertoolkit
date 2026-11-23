@@ -68,10 +68,11 @@ class WPMastertoolkit_Protect_Website_Headers {
 	 *
 	 * @since    1.9.0
 	 * @param array $headers
+	 * @param array|null $settings Optional unsaved settings.
 	 * @return array
 	 */
-	public function get_headers( array $headers = array() ): array {
-		$settings         = $this->get_settings();
+	public function get_headers( array $headers = array(), ?array $settings = null ): array {
+		$settings         = null === $settings ? $this->get_settings() : $settings;
 		$default_settings = $this->get_default_settings();
 
 		if ( ! $settings['disable_strict_transport_security'] ) {
@@ -247,8 +248,12 @@ class WPMastertoolkit_Protect_Website_Headers {
 
 		//phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $new_settings = $this->sanitize_settings( wp_unslash( $_POST[ $this->option_id ] ?? array() ) );
-        $this->save_settings( $new_settings );
-		self::update_htaccess();
+		try {
+			self::update_htaccess( $new_settings );
+		} catch ( RuntimeException $error ) {
+			wp_die( esc_html( $error->getMessage() ) );
+		}
+		$this->save_settings( $new_settings );
         wp_safe_redirect( sanitize_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) );
 		exit;
     }
@@ -306,7 +311,7 @@ class WPMastertoolkit_Protect_Website_Headers {
         if ( $is_apache ) {
 
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            WPMastertoolkit_Htaccess::remove( self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID ) );
         }
     }
 
@@ -314,17 +319,18 @@ class WPMastertoolkit_Protect_Website_Headers {
 	 * Update the .htaccess file
 	 * 
 	 * @since   1.9.0
+	 * @param array|null $settings Optional unsaved settings.
 	 */
-	private static function update_htaccess() {
+	private static function update_htaccess( $settings = null ) {
 		global $is_apache;
 
         if ( $is_apache ) {
 
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            $content = self::get_raw_content_htaccess();
+			$content = self::get_raw_content_htaccess( $settings );
 
             if ( !empty( $content ) ) {
-                WPMastertoolkit_Htaccess::add( wp_unslash( $content ), self::MODULE_ID );
+				WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( wp_unslash( $content ), self::MODULE_ID ) );
             }
         }
 	}
@@ -333,13 +339,14 @@ class WPMastertoolkit_Protect_Website_Headers {
 	 * Content of the .htaccess file
 	 * 
 	 * @since   1.9.0
+	 * @param array|null $settings Optional unsaved settings.
 	 */
-    private static function get_raw_content_htaccess() {
+	private static function get_raw_content_htaccess( $settings = null ) {
 		$this_class = __CLASS__;
 		$this_class = new $this_class();
 
 		$content = "<IfModule mod_headers.c>\n";
-		foreach ( $this_class->get_headers() as $name => $header ) {
+		foreach ( $this_class->get_headers( array(), $settings ) as $name => $header ) {
 			$content .= "Header set {$name} \"{$header}\"\n";
 		}
 		$content .= "</IfModule>";

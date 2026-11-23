@@ -28,9 +28,17 @@ class WPMastertoolkit_Lock_Site_URL {
      */
     public static function activate(){
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
-        if( !defined('WP_HOME') )    WPMastertoolkit_WP_Config::replace_or_add_constant('WP_HOME', get_option('home'), 'string' );
-        if( !defined('WP_SITEURL') ) WPMastertoolkit_WP_Config::replace_or_add_constant('WP_SITEURL', get_option('siteurl'), 'string' );
-        if( !defined('RELOCATE') )   WPMastertoolkit_WP_Config::replace_or_add_constant('RELOCATE', false );
+		$constants = array();
+		if ( ! defined( 'WP_HOME' ) ) {
+			$constants['WP_HOME'] = get_option( 'home' );
+		}
+		if ( ! defined( 'WP_SITEURL' ) ) {
+			$constants['WP_SITEURL'] = get_option( 'siteurl' );
+		}
+		if ( ! defined( 'RELOCATE' ) ) {
+			$constants['RELOCATE'] = false;
+		}
+		WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( $constants ) );
     }
 
     /**
@@ -40,9 +48,7 @@ class WPMastertoolkit_Lock_Site_URL {
      */
     public static function deactivate(){
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
-        WPMastertoolkit_WP_Config::remove_constant('WP_HOME');
-        WPMastertoolkit_WP_Config::remove_constant('WP_SITEURL');
-        WPMastertoolkit_WP_Config::remove_constant('RELOCATE');
+		WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( array(), array( 'WP_HOME', 'WP_SITEURL', 'RELOCATE' ) ) );
     }
     
     /**

@@ -27,7 +27,9 @@ class WPMastertoolkit_Lock_Admin_Email {
      */
     public static function activate(){
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
-        if( !defined('WPMASTERTOOLKIT_ADMIN_EMAIL') )    WPMastertoolkit_WP_Config::replace_or_add_constant( 'WPMASTERTOOLKIT_ADMIN_EMAIL', get_option('admin_email'), 'string' );
+		if ( ! defined( 'WPMASTERTOOLKIT_ADMIN_EMAIL' ) ) {
+			WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( array( 'WPMASTERTOOLKIT_ADMIN_EMAIL' => get_option( 'admin_email' ) ) ) );
+		}
     }
 
     /**
@@ -37,7 +39,7 @@ class WPMastertoolkit_Lock_Admin_Email {
      */
     public static function deactivate(){
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
-        WPMastertoolkit_WP_Config::remove_constant('WPMASTERTOOLKIT_ADMIN_EMAIL');
+		WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( array(), array( 'WPMASTERTOOLKIT_ADMIN_EMAIL' ) ) );
     }
     
     /**

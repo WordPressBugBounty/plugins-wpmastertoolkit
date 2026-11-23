@@ -16,7 +16,7 @@ class WPMastertoolkit_Custom_COOKIEHASH {
     public static function activate() {
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
 
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'COOKIEHASH', self::generate_cookiehash(), 'string' );
+		WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( array( 'COOKIEHASH' => self::generate_cookiehash() ) ) );
     }
 
     /**
@@ -27,7 +27,7 @@ class WPMastertoolkit_Custom_COOKIEHASH {
     public static function deactivate() {
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
 
-        WPMastertoolkit_WP_Config::remove_constant( 'COOKIEHASH' );
+		WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( array(), array( 'COOKIEHASH' ) ) );
     }
 
     /**

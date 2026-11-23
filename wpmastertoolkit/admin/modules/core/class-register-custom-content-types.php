@@ -84,6 +84,7 @@ class WPMastertoolkit_Register_Custom_Content_Types {
         add_action( 'wp_trash_post', array( $this, 'delete_file_on_delete_post' ) );
 
         add_filter( 'wpmastertoolkit/folders', array( $this, 'create_folders' ) );
+		wpmastertoolkit_register_private_folder( 'register-custom-content-types' );
 
 		add_action( 'admin_footer', array( $this, 'render_key_change_popup' ) );
 		add_action( 'wp_ajax_wpmtk_register_custom_content_types', array( $this, 'handle_ajax_actions' ) );
@@ -912,6 +913,10 @@ class WPMastertoolkit_Register_Custom_Content_Types {
      * @return bool
      */
     private function write_registration_file( $file_path, $content ) {
+		if ( ! wpmastertoolkit_protect_private_folder( 'register-custom-content-types' ) ) {
+			return false;
+		}
+
         $directory = dirname( $file_path );
         if ( is_link( $directory ) || ( ! is_dir( $directory ) && ! wp_mkdir_p( $directory ) ) ) {
             return false;

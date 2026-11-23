@@ -80,7 +80,7 @@ class WPMastertoolkit_Move_Login_URL {
 
         if ( $is_apache && $is_pro && !empty( $settings['wp_admin_403'] ) ) {
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            WPMastertoolkit_Htaccess::add( self::get_raw_content_htaccess(), self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( self::get_raw_content_htaccess(), self::MODULE_ID ) );
         }
     }
 
@@ -94,7 +94,7 @@ class WPMastertoolkit_Move_Login_URL {
 
 		if ( $is_apache ) {
 			require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-			WPMastertoolkit_Htaccess::remove( self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID ) );
 		}
 	}
 	
@@ -280,10 +280,10 @@ location ^~ /wp-admin {
 					if ( $is_apache ) {
 						if ( $sanitized_settings[$settings_key] ) {
 							require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-							WPMastertoolkit_Htaccess::add( self::get_raw_content_htaccess(), self::MODULE_ID );
+							WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( self::get_raw_content_htaccess(), self::MODULE_ID ) );
 						} else {
 							require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-							WPMastertoolkit_Htaccess::remove( self::MODULE_ID );
+							WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID ) );
 						}
 					}
 				break;
@@ -489,7 +489,12 @@ location ^~ /wp-admin {
 			$this->default_settings = $this->get_default_settings();
 
 			//phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$new_settings       = $this->sanitize_settings( wp_unslash( $_POST[$this->option_id] ?? array() ) );
+			try {
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by the settings sanitizer.
+				$new_settings = $this->sanitize_settings( wp_unslash( $_POST[ $this->option_id ] ?? array() ) );
+			} catch ( RuntimeException $error ) {
+				wp_die( esc_html( $error->getMessage() ) );
+			}
 			
 			$this->save_settings( $new_settings );
             wp_safe_redirect( sanitize_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) );

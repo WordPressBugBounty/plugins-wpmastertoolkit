@@ -69,16 +69,21 @@ class WPMastertoolkit_Force_SSL {
 
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
 
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'FORCE_SSL_ADMIN', true );
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'FORCE_SSL_LOGIN', true );
-
-        update_option( 'siteurl', str_replace( 'http://', 'https://', get_option( 'siteurl' ) ) );
-        update_option( 'home', str_replace( 'http://', 'https://', get_option( 'home' ) ) );
+		$result = WPMastertoolkit_WP_Config::apply_changes(
+			array(
+				'FORCE_SSL_ADMIN' => true,
+				'FORCE_SSL_LOGIN' => true,
+			)
+		);
+		WPMastertoolkit_WP_Config::require_success( $result );
 
         if ( $is_apache ) {
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            WPMastertoolkit_Htaccess::add( self::get_raw_content_htaccess(), self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( self::get_raw_content_htaccess(), self::MODULE_ID ) );
         }
+
+		update_option( 'siteurl', str_replace( 'http://', 'https://', get_option( 'siteurl' ) ) );
+		update_option( 'home', str_replace( 'http://', 'https://', get_option( 'home' ) ) );
     }
     
     /**
@@ -91,12 +96,11 @@ class WPMastertoolkit_Force_SSL {
 
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
 
-        WPMastertoolkit_WP_Config::remove_constant( 'FORCE_SSL_ADMIN' );
-        WPMastertoolkit_WP_Config::remove_constant( 'FORCE_SSL_LOGIN' );
+		WPMastertoolkit_WP_Config::require_success( WPMastertoolkit_WP_Config::apply_changes( array(), array( 'FORCE_SSL_ADMIN', 'FORCE_SSL_LOGIN' ) ) );
 
         if ( $is_apache ) {
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            WPMastertoolkit_Htaccess::remove( self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID ) );
         }
     }
     

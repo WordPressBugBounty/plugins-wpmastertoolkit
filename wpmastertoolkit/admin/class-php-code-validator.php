@@ -140,6 +140,15 @@ class WPMastertoolkit_PHP_Code_Validator {
      */
     public function validate()
     {
+		try {
+			token_get_all( $this->code, TOKEN_PARSE );
+		} catch ( \ParseError $parse_error ) {
+			return new \WP_Error(
+				'parse_error',
+				$parse_error->getMessage(),
+				array( 'line' => $parse_error->getLine() )
+			);
+		}
 
         while (!$this->end()) {
             $token = $this->peek();
@@ -276,48 +285,12 @@ class WPMastertoolkit_PHP_Code_Validator {
         return true;
     }
 
-    function checkRunTimeError()
-    {
-        $code = $this->code;
-        
-        // Remove the opening PHP tag.
-        $code = preg_replace('/^<\?php/', '', $code);
-
-        ob_start();
-        try {
-			//phpcs:ignore Generic.PHP.ForbiddenFunctions.Found, Squiz.PHP.Eval.Discouraged
-            $result = eval($code);
-        } catch (\ParseError $parse_error) {
-            $result = new \WP_Error('runtime_error', $parse_error->getMessage(), array(
-                'line' => $parse_error->getLine(),
-            ));
-        }
-        $output = ob_get_clean();
-
-        if (is_wp_error($result)) {
-            return $result;
-        }
-
-        // if($output) {
-        //     return new \WP_Error(
-        //         'has_buffer',
-        //         'PHP code should not have print / echo statement',
-        //         array(
-        //             'line' => 0,
-        //             'output' => $output
-        //         ));
-        // }
-
-        if ($result) {
-            return new \WP_Error(
-                'has_buffer',
-                'PHP code should not have print / echo statement',
-                array(
-                    'line' => 0,
-                    'output' => $result
-                ));
-        }
-
-        return true;
-    }
+	/**
+	 * Validate without executing code, retaining compatibility with older callers.
+	 *
+	 * @return \WP_Error|true Validation result.
+	 */
+	public function checkRunTimeError() {
+		return $this->validate();
+	}
 }

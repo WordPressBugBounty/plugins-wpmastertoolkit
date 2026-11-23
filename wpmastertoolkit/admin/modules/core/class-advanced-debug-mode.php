@@ -33,6 +33,7 @@ class WPMastertoolkit_Advanced_Debug_Mode {
         add_action( 'wp_ajax_wpmastertoolkit_get_debug_log', array( $this, 'ajax_get_debug_log' ) );
         add_action( 'wp_ajax_wpmastertoolkit_delete_debug_log', array( $this, 'ajax_delete_debug_log' ) );
         add_filter( 'wpmastertoolkit/folders', array( $this, 'create_folders' ) );
+		wpmastertoolkit_register_private_folder( 'debug-logs' );
     }
 
     /**
@@ -50,14 +51,14 @@ class WPMastertoolkit_Advanced_Debug_Mode {
     public static function activate() {
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
         
-        // Enable WP_DEBUG
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG', true );
-        
-        // Enable WP_DEBUG_LOG
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG_LOG', true );
-        
-        // Disable WP_DEBUG_DISPLAY
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG_DISPLAY', false );
+		$result = WPMastertoolkit_WP_Config::apply_changes(
+			array(
+				'WP_DEBUG'         => true,
+				'WP_DEBUG_LOG'     => true,
+				'WP_DEBUG_DISPLAY' => false,
+			)
+		);
+		WPMastertoolkit_WP_Config::require_success( $result );
         
         // Initialize default settings
         $default_settings = array(
@@ -79,19 +80,19 @@ class WPMastertoolkit_Advanced_Debug_Mode {
 
         require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
         
-        // Disable WP_DEBUG
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG', false );
-        
-        // Disable WP_DEBUG_LOG
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG_LOG', false );
-        
-        // Disable WP_DEBUG_DISPLAY
-        WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG_DISPLAY', false );
+		$result = WPMastertoolkit_WP_Config::apply_changes(
+			array(
+				'WP_DEBUG'         => false,
+				'WP_DEBUG_LOG'     => false,
+				'WP_DEBUG_DISPLAY' => false,
+			)
+		);
+		WPMastertoolkit_WP_Config::require_success( $result );
 
         // Remove htaccess protection if Apache
         if ( $is_apache ) {
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            WPMastertoolkit_Htaccess::remove( self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID ) );
         }
 
         // Delete settings
@@ -139,7 +140,7 @@ class WPMastertoolkit_Advanced_Debug_Mode {
         $custom_log_folder  = $settings['custom_log_folder'] ?? '0';
         
         if ( wpmastertoolkit_is_pro() && '1' === $daily_logs && $custom_log_folder === '1' ) {
-            $content = "<FilesMatch \"^debug-[0-9]{4}-[0-9]{2}-[0-9]{2}\\.log$\">\n";
+            $content  = "<FilesMatch \"^debug-(?:[a-f0-9]{32}-)?[0-9]{4}-[0-9]{2}-[0-9]{2}\\.log$\">\n";
             $content .= "\tOrder allow,deny\n";
             $content .= "\tDeny from all\n";
             $content .= "</FilesMatch>";
@@ -170,7 +171,7 @@ class WPMastertoolkit_Advanced_Debug_Mode {
             $base_path = str_replace( '\\', '/', $base_path );
             $escaped_path = str_replace( '/', '\\/', $base_path );
             
-            $content  = "location ~* " . $escaped_path . "/debug-[0-9]{4}-[0-9]{2}-[0-9]{2}\\.log$ {";
+            $content  = 'location ~* ' . $escaped_path . '/debug-(?:[a-f0-9]{32}-)?[0-9]{4}-[0-9]{2}-[0-9]{2}\.log$ {';
             $content .= "\n\tdeny all;";
             $content .= "\n}";
         } else {
@@ -274,36 +275,54 @@ class WPMastertoolkit_Advanced_Debug_Mode {
             $custom_log_folder = $new_settings['custom_log_folder'] ?? '0';
             $daily_logs = $new_settings['daily_logs'] ?? '0';
             
-            WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG', true );
+			$log_value = true;
             
             // Handle custom log folder (PRO feature)
             if ( wpmastertoolkit_is_pro() && '1' === $custom_log_folder ) {
+				if ( ! wpmastertoolkit_protect_private_folder( 'debug-logs' ) ) {
+					wp_die( esc_html__( 'Unable to prepare protection for the debug log directory. Check directory permissions and existing protection files.', 'wpmastertoolkit' ) );
+				}
+
                 $base_path = wpmastertoolkit_folders() . '/debug-logs';
+				$file_id   = 'debug-' . hash_hmac( 'md5', 'debug', wp_salt( 'auth' ) );
                 
                 // Handle daily logs (only works with custom log folder)
                 if ( '1' === $daily_logs ) {
-                    $custom_log_path = "'" . $base_path . "/debug-' . date( 'Y-m-d' ) . '.log'";
-                    WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG_LOG', $custom_log_path, null, true );
+					$log_value = array( 'daily_log_prefix' => $base_path . '/' . $file_id . '-' );
                 } else {
-                    $custom_log_path = $base_path . '/debug.log';
-                    WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG_LOG', $custom_log_path );
+					$log_value = $base_path . '/' . $file_id . '.log';
                 }
                 
             } else {
-                WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG_LOG', true );
+				$log_value = true;
             }
             
-            WPMastertoolkit_WP_Config::replace_or_add_constant( 'WP_DEBUG_DISPLAY', ( '1' === $display_errors ) );
+			$result = WPMastertoolkit_WP_Config::apply_changes(
+				array(
+					'WP_DEBUG'         => true,
+					'WP_DEBUG_LOG'     => $log_value,
+					'WP_DEBUG_DISPLAY' => ( '1' === $display_errors ),
+				)
+			);
+			try {
+				WPMastertoolkit_WP_Config::require_success( $result );
+			} catch ( RuntimeException $error ) {
+				wp_die( esc_html( $error->getMessage() ) );
+			}
 
             // Handle log protection for Apache
             if ( wpmastertoolkit_is_pro() && $is_apache ) {
                 $protect_logs = $new_settings['protect_logs'] ?? '0';
                 require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
 
-                if ( '1' === $protect_logs ) {
-                    WPMastertoolkit_Htaccess::add( self::get_raw_content_htaccess(), self::MODULE_ID );
-                } else {
-                    WPMastertoolkit_Htaccess::remove( self::MODULE_ID );
+                try {
+                    if ( '1' === $protect_logs ) {
+                        WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( self::get_raw_content_htaccess(), self::MODULE_ID ) );
+                    } else {
+                        WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID ) );
+                    }
+                } catch ( RuntimeException $error ) {
+                    wp_die( esc_html( $error->getMessage() ) );
                 }
             }
 
@@ -544,19 +563,8 @@ class WPMastertoolkit_Advanced_Debug_Mode {
      * @return string
      */
     private static function get_debug_log_path() {
-        // Check if custom folder is enabled (PRO feature)
-        $settings = get_option( WPMASTERTOOLKIT_PLUGIN_SETTINGS . '_advanced_debug_mode', array() );
-        $custom_log_folder = $settings['custom_log_folder'] ?? '0';
-        $daily_logs = $settings['daily_logs'] ?? '0';
-        
         // Check if WP_DEBUG_LOG is a custom path
         if ( defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) && WP_DEBUG_LOG !== true && WP_DEBUG_LOG !== false ) {
-            // If custom log folder with daily logs is enabled
-            if ( wpmastertoolkit_is_pro() && '1' === $custom_log_folder && '1' === $daily_logs ) {
-                $base_path = dirname( WP_DEBUG_LOG );
-                $date_suffix = wp_date( 'Y-m-d' );
-                return $base_path . '/debug-' . $date_suffix . '.log';
-            }
             return WP_DEBUG_LOG;
         }
         

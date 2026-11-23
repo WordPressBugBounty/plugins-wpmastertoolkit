@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 2.26.2 =
+Fix: Improve wp-config.php updates and error handling across modules, including safer rollback when changing the database prefix.
+Security: Protect private storage and logs, and verify .htaccess changes before applying dependent settings.
+Security: Module: Code Snippets: Validate PHP syntax without executing it, secure snippet saves and generated files, and restrict shortcode execution to administrator-approved post and page content. Existing shortcode placements require administrator review and resaving; shortcode snippets are deprecated.
+Fix: Module: Disallow Bad Requests: Avoid false 403 responses for encoded spaces in query parameters.
+
 = 2.26.1 =
 Fix: Module: Media Encoder: Preserve the original image processing pipeline when applying compression quality settings.
 

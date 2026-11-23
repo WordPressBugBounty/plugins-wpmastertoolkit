@@ -347,8 +347,128 @@ function wpmastertoolkit_folders(){
     $folders = apply_filters( 'wpmastertoolkit/folders', $folders );
 
     wpmastertoolkit_recursive_mkdir( $folders, $path );
+	wpmastertoolkit_prepare_private_folders();
 
     return WP_CONTENT_DIR . '/wpmastertoolkit';
+}
+
+/**
+ * Register a private storage directory relative to the shared storage root.
+ *
+ * @param string $folder Directory name.
+ * @return array Registered directory names.
+ */
+function wpmastertoolkit_register_private_folder( $folder = '' ) {
+	static $folders = array();
+
+	if ( '' !== $folder && sanitize_key( $folder ) === $folder ) {
+		$folders[ $folder ] = $folder;
+		add_action( 'init', 'wpmastertoolkit_prepare_private_folders', 20 );
+		add_action( 'admin_notices', 'wpmastertoolkit_private_folder_notices' );
+	}
+
+	return $folders;
+}
+
+/**
+ * Repair registered directories that already exist, without creating unused ones.
+ *
+ * @return void
+ */
+function wpmastertoolkit_prepare_private_folders() {
+	foreach ( wpmastertoolkit_register_private_folder() as $folder ) {
+		if ( is_dir( WP_CONTENT_DIR . '/wpmastertoolkit/' . $folder ) ) {
+			wpmastertoolkit_protect_private_folder( $folder );
+		}
+	}
+}
+
+/**
+ * Install expected protection files; this does not verify web server enforcement.
+ *
+ * @param string $folder Registered directory name.
+ * @return bool Whether the expected protection files are present.
+ */
+function wpmastertoolkit_protect_private_folder( $folder ) {
+	global $wp_filesystem;
+
+	$folders = wpmastertoolkit_register_private_folder();
+	if ( ! isset( $folders[ $folder ] ) ) {
+		return false;
+	}
+
+	if ( ! function_exists( 'WP_Filesystem' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+	}
+
+	$base    = WP_CONTENT_DIR . '/wpmastertoolkit';
+	$path    = $base . '/' . $folder;
+	$success = WP_Filesystem() && $wp_filesystem && 'direct' === $wp_filesystem->method
+		&& ! is_link( $base ) && ! is_link( $path );
+	if ( $success ) {
+		$success = is_dir( $path ) || wp_mkdir_p( $path );
+	}
+
+	$files = array(
+		'.htaccess'  => "deny from all\n",
+		'index.html' => '',
+	);
+	foreach ( $files as $filename => $content ) {
+		if ( ! $success ) {
+			break;
+		}
+		$file = $path . '/' . $filename;
+		if ( is_link( $file ) ) {
+			$success = false;
+		} elseif ( $wp_filesystem->exists( $file ) ) {
+			$existing = $wp_filesystem->get_contents( $file );
+			$success  = is_string( $existing ) && ( '.htaccess' === $filename
+				? 'deny from all' === strtolower( trim( $existing ) )
+				: '' === $existing );
+		} else {
+			$success = $wp_filesystem->put_contents( $file, $content, FS_CHMOD_FILE )
+				&& $content === $wp_filesystem->get_contents( $file );
+		}
+	}
+
+	$option = 'wpmastertoolkit_private_folder_errors';
+	$errors = get_option( $option, array() );
+	$errors = is_array( $errors ) ? $errors : array();
+	$before = $errors;
+	if ( $success ) {
+		unset( $errors[ $folder ] );
+	} else {
+		$errors[ $folder ] = true;
+	}
+	if ( $before !== $errors ) {
+		update_option( $option, $errors, false );
+	}
+
+	return (bool) $success;
+}
+
+/**
+ * Report directory conflicts and failed protection writes to administrators.
+ *
+ * @return void
+ */
+function wpmastertoolkit_private_folder_notices() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	$errors = get_option( 'wpmastertoolkit_private_folder_errors', array() );
+	if ( ! is_array( $errors ) || empty( $errors ) ) {
+		return;
+	}
+
+	echo '<div class="notice notice-error"><p>';
+	printf(
+		/* translators: %s: Private storage directory names. */
+        esc_html__( 'WPMasterToolkit could not prepare protection files for: %s. Protection-dependent operations are blocked. Check directory permissions and existing .htaccess or index.html files. Existing configuration has not been overwritten.', 'wpmastertoolkit' ),
+		esc_html( implode( ', ', array_keys( $errors ) ) )
+	);
+	echo '</p></div>';
 }
 
 /**

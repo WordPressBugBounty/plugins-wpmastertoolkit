@@ -114,8 +114,7 @@ class WPMastertoolkit_Auto_Regenerate_Salt_Keys {
      * Run the cron scripts
      */
     public function cron_scripts() {
-        $this->regenerate_salt_keys();
-        exit;
+		return $this->regenerate_salt_keys();
     }
 
     /**
@@ -216,8 +215,7 @@ class WPMastertoolkit_Auto_Regenerate_Salt_Keys {
             $this->header_title,
             'manage_options',
             'wp-mastertoolkit-settings-auto-regenerate-salt-keys',
-            array( $this, 'render_submenu'),
-            null
+            array( $this, 'render_submenu')
         );
     }
 
@@ -251,7 +249,9 @@ class WPMastertoolkit_Auto_Regenerate_Salt_Keys {
 
 		if ( $submit && wp_verify_nonce( $now_btn_nonce, $this->change_now_nonce_action ) ) {
 
-            $this->regenerate_salt_keys();
+			if ( ! $this->regenerate_salt_keys() ) {
+				wp_die( esc_html__( 'Salt regeneration failed. Check the configuration error log before retrying; a failed direct write may require manual recovery.', 'wpmastertoolkit' ) );
+			}
 
             wp_safe_redirect( sanitize_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) );
             exit;
@@ -382,25 +382,15 @@ class WPMastertoolkit_Auto_Regenerate_Salt_Keys {
             'NONCE_SALT',
         );
 
+		$constants = array();
         foreach ( $salts_const_names as $salt_const_name ) {
-            $new_salt_value = trim(str_replace(
-                array('<?', '?>', "'", '"', '\\', ';', '(', ')'), 
-                array('-?', '_!', '?', '#', '=', "+" , '*', '-'),
-                wp_generate_password( 64, true, true )
-            ));
-            if( WPMastertoolkit_WP_Config::is_constant_defined_in_wp_config( $salt_const_name ) && defined( $salt_const_name ) ){
-                $wp_config_content = str_replace( 
-                    array(
-                        "'". constant( $salt_const_name ) ."'",
-                        '"'. constant( $salt_const_name ) .'"',
-                    ),
-                    array(
-                        "'". $new_salt_value ."'",
-                    ),
-                    WPMastertoolkit_WP_Config::get_wp_config_content()
-                );
-                file_put_contents( WPMastertoolkit_WP_Config::get_wp_config_path(), $wp_config_content );
-            }
+			$constants[ $salt_const_name ] = wp_generate_password( 64, true, true );
+		}
+		$result = WPMastertoolkit_WP_Config::apply_changes( $constants );
+		if ( ! WPMastertoolkit_WP_Config::succeeded( $result ) ) {
+			WPMastertoolkit_Logs::add_error( 'Salt regeneration: ' . $result['status'] . ':' . $result['code'] );
+			return false;
         }
+		return WPMastertoolkit_WP_Config::require_success( $result );
     }
 }

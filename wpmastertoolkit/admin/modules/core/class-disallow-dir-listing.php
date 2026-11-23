@@ -30,7 +30,7 @@ class WPMastertoolkit_Disallow_Dir_Listing {
         if ( $is_apache ) {
 
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            WPMastertoolkit_Htaccess::add( self::get_raw_content_htaccess(), self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( self::get_raw_content_htaccess(), self::MODULE_ID ) );
         }
     }
 
@@ -45,7 +45,7 @@ class WPMastertoolkit_Disallow_Dir_Listing {
         if ( $is_apache ) {
 
             require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
-            WPMastertoolkit_Htaccess::remove( self::MODULE_ID );
+			WPMastertoolkit_Htaccess::require_success( WPMastertoolkit_Htaccess::apply_changes( null, self::MODULE_ID ) );
         }
     }
 

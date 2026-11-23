@@ -164,6 +164,12 @@ class WPMastertoolkit {
 		 */
 		require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-surecart.php';
 
+		/**
+		 * The class responsible for handling the WP config.
+		 */
+		require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-wp-config.php';
+		require_once WPMASTERTOOLKIT_PLUGIN_PATH . 'admin/class-htaccess.php';
+
 		$this->loader = new WPMastertoolkit_Loader();
 
 	}
@@ -235,6 +241,9 @@ class WPMastertoolkit {
 		$this->loader->add_action( 'wpmastertoolkit_licensing/license_deactivated', $wpmastertoolkit_surecart, 'after_deactivated' );
 		$this->loader->add_filter( 'plugin_action_links_' . WPMASTERTOOLKIT_BASENAME, $this, 'add_upgrade_plugin_action_link' );
 		$this->loader->add_filter( 'network_admin_plugin_action_links_' . WPMASTERTOOLKIT_BASENAME, $this, 'add_upgrade_plugin_action_link' );
+
+		$this->loader->add_action( 'admin_init', 'WPMastertoolkit_WP_Config', 'maybe_cleanup_legacy_backups' );
+		$this->loader->add_action( 'admin_init', 'WPMastertoolkit_Htaccess', 'maybe_cleanup_legacy_backups' );
 	}
 
 	/**
