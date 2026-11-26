@@ -16704,6 +16704,10 @@ msgstr ""
 "Este intercambio nos permite realizar las mejoras más relevantes al "
 "complemento."
 
+#: admin/modules/core/class-password-protection.php:178
+msgid "This site is password protected."
+msgstr "Este sitio está protegido con contraseña."
+
 #: licensing/src/Settings.php:497
 #, fuzzy
 msgid "This site was successfully activated."

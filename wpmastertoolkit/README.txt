@@ -4,7 +4,7 @@ Tags: all in one plugin, admin, security, disable features, easy to use
 Requires at least: 6.2.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.26.2
+Stable tag: 2.26.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
 
@@ -388,6 +388,9 @@ Please report security issues privately through the Patchstack Vulnerability Dis
 
 == Changelog ==
 
+= 2.26.3 =
+Security: Module: Password Protection: Also restrict REST API access for visitors who are not logged in and have not entered the site password.
+
 = 2.26.2 =
 Fix: Improve wp-config.php updates and error handling across modules, including safer rollback when changing the database prefix.
 Security: Protect private storage and logs, and verify .htaccess changes before applying dependent settings.
@@ -396,18 +399,6 @@ Fix: Module: Disallow Bad Requests: Avoid false 403 responses for encoded spaces
 
 = 2.26.1 =
 Fix: Module: Media Encoder: Preserve the original image processing pipeline when applying compression quality settings.
-
-= 2.26.0 =
-Add: Guided onboarding with setup presets and module activation to help configure the plugin.
-Update: Module: Activity Log: Make activity tracking available in the free version and improve filtering and retention controls.
-Add: Module: White Label CMS: Customize WordPress admin branding and client-facing screens, with additional Pro options. This is separate from the existing Pro White Label module for plugin branding and access.
-Add: Module: Captcha on Login Form: Protect login, registration and password recovery forms with a local arithmetic captcha.
-Add: Module: Comment on Everything: Collaborate privately with contextual comments on supported WordPress pages.
-Add: Module: Admin Boost: Temporarily block external HTTP requests during an admin session to improve responsiveness; Pro adds targeted rules, exclusions and a history of blocked requests.
-Add: Module: Image Plugins: Show plugin icons beside names in the Installed Plugins list.
-Update: Module: Media Library Post Folders: Move media between folders using drag and drop, with feedback for successful and failed moves.
-Fix: Module: Media Encoder: Only read EXIF orientation data from JPEG images to avoid errors with other formats.
-Fix: Module: SMTP Mailer: Correct PHP mailer settings storage and preserve saved sender settings when sanitizing provider options.
 
 
 [See changelog for all versions.](https://wpmastertoolkit.com/en/changelog/?utm_source=readme-wordpress-org&utm_medium=readme&utm_campaign=changelog&utm_content=full-changelog)

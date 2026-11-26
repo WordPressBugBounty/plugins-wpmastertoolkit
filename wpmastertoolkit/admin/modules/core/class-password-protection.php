@@ -36,6 +36,7 @@ class WPMastertoolkit_Password_Protection {
         add_action( 'wp_head', array( $this, 'remind_admin_style' ) );
         add_action( 'init', array( $this, 'disable_page_caching' ), 1 );
         add_action( 'template_redirect', array( $this, 'show_login_form' ), 0 );
+        add_filter( 'rest_authentication_errors', array( $this, 'restrict_rest_api' ), 99 );
         add_action( 'init', array( $this, 'process_login' ), 1 );
         add_action( self::ERROR_MESSAGES_ACTION, array( $this, 'add_login_error_messages' ) );
         if ( function_exists( 'wp_site_icon' ) ) {
@@ -129,21 +130,66 @@ class WPMastertoolkit_Password_Protection {
     }
 
     /**
+     * Check if the visitor holds a valid password protection cookie
+     *
+     * @since 2.26.3
+     * @return bool
+     */
+    private function has_valid_password_cookie() {
+        $auth_cookie = ( isset( $_COOKIE[ self::COOKIE_ID ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ self::COOKIE_ID ] ) ) : '' );
+        if ( '' === $auth_cookie ) {
+            return false;
+        }
+
+        $settings        = $this->get_settings();
+        $stored_password = (string) ( $settings['password'] ?? '' );
+
+        // An empty password can never be submitted through the form, so never accept a cookie for it (it would be forgeable).
+        if ( '' === $stored_password ) {
+            return false;
+        }
+
+        return wp_check_password( $stored_password, $auth_cookie );
+    }
+
+    /**
+     * Block unauthenticated REST API requests while the site is password protected.
+     * template_redirect never fires for REST requests, so the front-end gate alone is not enough.
+     *
+     * Logged-in users are allowed through (wp-admin, the block editor and other admin screens rely on the REST API
+     * and are not covered by the front-end gate either). Core cookie nonce checks still run afterwards.
+     *
+     * @since 2.26.3
+     * @param WP_Error|null|true $result
+     * @return WP_Error|null|true
+     */
+    public function restrict_rest_api( $result ) {
+
+        if ( is_wp_error( $result ) ) {
+            return $result;
+        }
+
+        if ( is_user_logged_in() || $this->has_valid_password_cookie() ) {
+            return $result;
+        }
+
+        return new WP_Error(
+            'wpmastertoolkit_password_protection',
+            __( 'This site is password protected.', 'wpmastertoolkit' ),
+            array( 'status' => rest_authorization_required_code() )
+        );
+    }
+
+    /**
      * Show login form
      */
     public function show_login_form() {
-        
-        if ( is_user_logged_in() ) {
-            if ( current_user_can( 'manage_options' ) ) {
-                return;
-            }
+
+        if ( is_user_logged_in() && current_user_can( 'manage_options' ) ) {
+            return;
         }
 
-        $auth_cookie = ( isset( $_COOKIE[ self::COOKIE_ID ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ self::COOKIE_ID ] ) ) : '' );
-
-        $settings        = $this->get_settings();
-        $stored_password = $settings['password'] ?? '';
-        if ( wp_check_password( $stored_password, $auth_cookie ) ) {
+        if ( $this->has_valid_password_cookie() ) {
             return;
         }
 

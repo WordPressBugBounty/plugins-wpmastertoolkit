@@ -15773,6 +15773,10 @@ msgstr ""
 "Ce partage nous permet d'apporter les améliorations les plus pertinentes au "
 "plugin."
 
+#: admin/modules/core/class-password-protection.php:178
+msgid "This site is password protected."
+msgstr "Ce site est protégé par un mot de passe."
+
 #: licensing/src/Settings.php:497
 msgid "This site was successfully activated."
 msgstr "Ce site a été activé avec succès."

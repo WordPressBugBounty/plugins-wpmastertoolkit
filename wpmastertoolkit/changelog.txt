@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 2.26.3 =
+Security: Module: Password Protection: Also restrict REST API access for visitors who are not logged in and have not entered the site password.
+
 = 2.26.2 =
 Fix: Improve wp-config.php updates and error handling across modules, including safer rollback when changing the database prefix.
 Security: Protect private storage and logs, and verify .htaccess changes before applying dependent settings.
