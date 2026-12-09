@@ -27,7 +27,7 @@ class WPMastertoolkit_Content_Duplication {
      */
     public function add_duplication_action_link( $actions, $post ) {
 
-        if ( ! current_user_can( 'edit_posts' ) ) {
+        if ( ! current_user_can( 'edit_post', $post->ID ) ) {
             return $actions;
         }
 
@@ -68,6 +68,16 @@ class WPMastertoolkit_Content_Duplication {
 
         if ( in_array( $original_post->post_type, $this->excluded_posts ) ) {
             wp_die( esc_html__( 'You cannot duplicate this post type.', 'wpmastertoolkit' ) );
+        }
+
+        // The caller must be allowed to edit the source post itself, and to create posts of its type.
+        $post_type_object = get_post_type_object( $original_post->post_type );
+        if (
+            ! current_user_can( 'edit_post', $original_post_id )
+            || ! $post_type_object
+            || ! current_user_can( $post_type_object->cap->create_posts )
+        ) {
+            wp_die( esc_html__( 'You do not have permission to perform this action.', 'wpmastertoolkit' ) );
         }
 
         // Duplicate the post and insert it as a draft

@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 2.26.4 =
+Security: Module: Content Duplication: Only allow duplicating posts the current user is allowed to edit.
+
 = 2.26.3 =
 Security: Module: Password Protection: Also restrict REST API access for visitors who are not logged in and have not entered the site password.
 
