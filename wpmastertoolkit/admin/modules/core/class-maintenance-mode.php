@@ -33,6 +33,7 @@ class WPMastertoolkit_Maintenance_Mode {
         add_action( 'template_include', array( $this, 'template_include' ), PHP_INT_MAX );
         add_action( 'admin_bar_menu', array( $this, 'render_toggle_button' ) );
         add_action( 'wp_ajax_wpmastertoolkit_maintenance_mode_adminbar_toggle', array( $this, 'change_maintenance_mode' ) );
+        add_filter( 'rocket_cache_reject_cookies', array( $this, 'rocket_reject_bypass_cookie' ) );
 
         /**
          * Filter the disposable email domains.
@@ -117,7 +118,8 @@ class WPMastertoolkit_Maintenance_Mode {
         if( $this->settings['bypass_link_status'] === '1' ){
 			
 			$cookie = sanitize_text_field( wp_unslash( $_COOKIE['wpmtk_maintenance_bypass'] ?? '' ) );
-            if( !empty($cookie) && $cookie === $this->settings['bypass_link_token'] ){
+            if( !empty($cookie) && hash_equals( (string) $this->settings['bypass_link_token'], $cookie ) ){
+                $this->prevent_page_cache();
                 return $template;
             }
     
@@ -140,7 +142,8 @@ class WPMastertoolkit_Maintenance_Mode {
                     COOKIEPATH, 
                     COOKIE_DOMAIN 
                 );
-                
+
+                $this->prevent_page_cache();
                 return $template;
             }
         }
@@ -158,6 +161,7 @@ class WPMastertoolkit_Maintenance_Mode {
             }
 
             if ( file_exists( WPMASTERTOOLKIT_PLUGIN_PATH . '/admin/templates/core/maintenance-mode/index.php' ) ) {
+				$this->prevent_page_cache();
 				header( 'HTTP/1.1 503 Service Unavailable', true, 503 );
                 $template =  WPMASTERTOOLKIT_PLUGIN_PATH . '/admin/templates/core/maintenance-mode/index.php';
             }
@@ -242,8 +246,8 @@ class WPMastertoolkit_Maintenance_Mode {
 		$settings = $this->get_settings();
 		$settings['enabled'] = $status;
 
-		$this->clear_cache();
 		$this->save_settings( $settings );
+		$this->clear_cache();
 
 		wp_send_json_success( array( 'message' => __( 'Maintenance mode has been turned on.', 'wpmastertoolkit' ) ) );
 	}
@@ -375,9 +379,9 @@ class WPMastertoolkit_Maintenance_Mode {
 			//phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             $new_settings = $this->sanitize_settings( wp_unslash( $_POST[$this->option_id] ?? array() ) );
 
-			$this->clear_cache();
-            
             $this->save_settings( $new_settings );
+
+			$this->clear_cache();
             wp_safe_redirect( sanitize_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) );
 			exit;
 		}
@@ -453,11 +457,44 @@ class WPMastertoolkit_Maintenance_Mode {
     }
 
 	/**
+	 * Prevent page caches (WP Rocket, LiteSpeed, proxies...) from storing the current response.
+	 * Used when a page is served through the bypass link/cookie, so it never leaks to visitors.
+	 */
+	private function prevent_page_cache() {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			//phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+			define( 'DONOTCACHEPAGE', true );
+		}
+
+		//phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		do_action( 'litespeed_control_set_nocache', 'wpmastertoolkit maintenance mode' );
+
+		if ( ! headers_sent() ) {
+			nocache_headers();
+		}
+	}
+
+	/**
+	 * Tell WP Rocket never to serve or store cache for visitors holding the bypass cookie.
+	 *
+	 * @param array $cookies Rejected cookies.
+	 * @return array
+	 */
+	public function rocket_reject_bypass_cookie( $cookies ) {
+		$cookies   = is_array( $cookies ) ? $cookies : array();
+		$cookies[] = 'wpmtk_maintenance_bypass';
+		return $cookies;
+	}
+
+	/**
 	 * Clear the cache after changing the settings
 	 */
 	public function clear_cache() {
 
 		// WP Rocket
+		if ( function_exists( 'rocket_generate_config_file' ) ) {
+			rocket_generate_config_file();
+		}
 		if ( function_exists( 'rocket_clean_domain' ) ) {
 			rocket_clean_domain();
 		}

@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 2.26.5 =
+Fix: Module: Maintenance Mode: Prevent page caches such as WP Rocket from storing pages viewed through the bypass link and serving them to other visitors.
+
 = 2.26.4 =
 Security: Module: Content Duplication: Only allow duplicating posts the current user is allowed to edit.
 
